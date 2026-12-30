@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="assets/img/doaTransparent.png">
 <link rel="apple-touch-icon" href="assets/img/android-chrome-512x512.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#161513">
+<meta name="theme-color" content="#faf8f3">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <style>
@@ -73,7 +73,7 @@
   .legal-section p,
   .legal-section li {
     font-size: 16px; line-height: 1.8;
-    color: rgba(255,255,255,0.9); margin-bottom: 1rem;
+    color: var(--ink2); margin-bottom: 1rem;
   }
   .legal-section ul {
     list-style: disc; display: block;
@@ -83,7 +83,7 @@
   .legal-section ul li::before { content: none; }
   .legal-section ul li::marker { color: var(--accent2); }
   .legal-section a { color: var(--accent2); text-decoration: none; transition: color 0.2s; }
-  .legal-section a:hover { color: #fff; text-decoration: underline; }
+  .legal-section a:hover { color: var(--accent-deep); text-decoration: underline; }
 
   .highlight-box {
     background: var(--accent-dim);
@@ -99,7 +99,7 @@
   }
   .contact-card span { font-size: 13px; color: var(--ink3); }
   .contact-card a { color: var(--accent2); font-size: 15px; text-decoration: none; }
-  .contact-card a:hover { color: #fff; }
+  .contact-card a:hover { color: var(--accent-deep); }
 
   @media (max-width: 768px) {
     .page-hero { padding: calc(var(--nav-h) + 32px) 18px 0; }

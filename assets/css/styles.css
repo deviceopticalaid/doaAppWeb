@@ -1,211 +1,203 @@
 /* ════════════════════════════════════════════════════════
    DOA — shared design system
-   Single source of truth for tokens, nav, footer,
-   typography, buttons, cards, and shared behaviours.
-   Every page links this file; page-specific styles stay
-   in each page's own <style> block, built on these tokens.
+   Light editorial. One warm paper ground, near-black ink, a
+   single restrained accent coordinated with the logo. No
+   gradients, grain, glow, or blur-in — the look comes from
+   type, whitespace and hairline rules.
+
+   Every page links this file; page-specific styles stay in
+   each page's own <style> block, built on these tokens.
    ════════════════════════════════════════════════════════ */
 
 :root {
-  /* Tells the browser this is a dark UI, so native scrollbars, form
-     controls, autofill and focus rings render dark instead of light */
-  color-scheme: dark;
+  color-scheme: light;
 
   /* surfaces */
-  --bg:      #161513;
-  --bg2:     #1C1B18;
-  --card:    #211F1C;
-  --card2:   #2A2A27;
-  --border:  rgba(255,255,255,0.08);
-  --border2: rgba(255,255,255,0.14);
+  --bg:      #faf8f3;   /* warm paper */
+  --bg2:     #f1ede3;   /* alternating band */
+  --card:    #ffffff;
+  --card2:   #f6f3ec;
+  --panel:   #17150f;   /* near-black, for the app mockup + dark bands */
+  --panel2:  #211e17;
+  --border:  rgba(23,21,15,0.12);
+  --border2: rgba(23,21,15,0.22);
 
   /* type */
-  --ink:  #F5F4EF;
-  --ink2: #A3A29C;
-  --ink3: #6C6B66;
+  --ink:  #1b1811;   /* near-black, warm */
+  --ink2: #5a5346;   /* muted body */
+  --ink3: #8d8575;   /* faint labels */
 
-  /* accent */
-  --accent:      #8a2be2;
-  --accent-deep: #7a20d2;
-  --accent2:     #b066ff;
-  --accent-dim:  rgba(138,43,226,0.14);
+  /* accent — a deepened, desaturated take on the brand violet,
+     used only for links, small CTAs and marks. Never a fill
+     field, never a gradient. */
+  --accent:      #5a2ea6;
+  --accent-deep: #45217f;
+  --accent2:     #5a2ea6;   /* kept as a name for legacy markup */
+  --accent-dim:  rgba(90,46,166,0.08);
 
-  /* status */
-  --green:      #34D399;
-  --green-dim:  rgba(52,211,153,0.1);
-  --yellow:     #FBBF24;
-  --yellow-dim: rgba(251,191,36,0.1);
-  --blue:       #60A5FA;
-  --blue-dim:   rgba(96,165,250,0.1);
-  --red:        #f87171;
-  --red-dim:    rgba(248,113,113,0.1);
+  /* status (semantic only, muted) */
+  --green:      #1f7a52;
+  --green-dim:  rgba(31,122,82,0.10);
+  --yellow:     #9a6a12;
+  --yellow-dim: rgba(154,106,18,0.10);
+  --blue:       #2b5d9e;
+  --blue-dim:   rgba(43,93,158,0.10);
+  --red:        #b4332e;
+  --red-dim:    rgba(180,51,46,0.10);
 
-  /* shape */
-  --radius:    14px;
-  --radius-sm: 10px;
+  /* shape — tighter, flatter */
+  --radius:    6px;
+  --radius-sm: 5px;
 
   /* layout */
-  --nav-h: 84px;
+  --nav-h: 76px;
 
   /* fonts */
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-  --font-display: 'League Spartan', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'League Spartan', system-ui, sans-serif;
 }
 
 /* ── Reset & base ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
 body {
   font-family: var(--font-body);
   background: var(--bg);
   color: var(--ink2);
-  line-height: 1.7;
+  line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-/* grain texture — the single most common trait of a "crafted" dark site */
-body::after {
-  content: '';
-  position: fixed; inset: 0;
-  pointer-events: none; z-index: 9999;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-}
-::selection { background: rgba(138,43,226,0.4); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; border-radius: 3px; }
+::selection { background: rgba(90,46,166,0.16); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-/* custom scrollbar */
-html { scrollbar-width: thin; scrollbar-color: #34312d var(--bg); }
+/* native scrollbar — quiet, light */
+html { scrollbar-width: thin; scrollbar-color: #cfc8b8 var(--bg); }
 ::-webkit-scrollbar { width: 11px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #34312d; border-radius: 6px; border: 3px solid var(--bg); }
-::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+::-webkit-scrollbar-thumb { background: #cfc8b8; border-radius: 6px; border: 3px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--ink3); }
 
 img { max-width: 100%; }
 
-/* ── Skip to content ──
-   Hidden until focused, so keyboard and screen-reader users can jump past
-   the nav instead of tabbing through every link on every page. */
+/* ── Skip to content ── */
 .skip-link {
   position: absolute; left: 50%; top: 0; transform: translate(-50%, -120%);
   z-index: 500; padding: 12px 22px;
   background: var(--accent); color: #fff;
   font-family: var(--font-body); font-size: 14px; font-weight: 600;
-  text-decoration: none; border-radius: 0 0 10px 10px;
+  text-decoration: none; border-radius: 0 0 8px 8px;
   transition: transform 0.2s ease;
 }
 .skip-link:focus { transform: translate(-50%, 0); }
 
-/* ── Typography ── */
+/* ── Typography ──
+   Display face set large and tight, flush left. The accent for
+   emphasis is a weight/colour shift, never an italic flourish. */
 h1, h2, h3 { color: var(--ink); }
-h1, h2 { font-family: var(--font-display); font-weight: 800; line-height: 1.02; }
-h1 { font-size: clamp(44px, 6.5vw, 80px); letter-spacing: 0.005em; }
-h2 { font-size: clamp(30px, 4.5vw, 50px); letter-spacing: -0.005em; }
-h1 em, h2 em { color: var(--accent2); font-weight: 800; }
-h1 em { font-style: normal; }   /* page titles stay upright */
-h2 em { font-style: italic; }
+h1, h2 { font-family: var(--font-display); font-weight: 800; line-height: 1.0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(42px, 6vw, 72px); }
+h2 { font-size: clamp(28px, 4vw, 44px); }
+h1 em, h2 em { font-style: normal; color: var(--accent); font-weight: 800; }
 
 .kicker {
   display: block;
   font-size: 12px; font-weight: 700;
-  letter-spacing: 0.16em; text-transform: uppercase;
+  letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--ink3);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
-.kicker b { color: var(--accent2); font-weight: 700; }
+.kicker b { color: var(--accent); font-weight: 700; }
 
-.section { padding: 96px 40px; max-width: 1100px; margin: 0 auto; }
-.section-sub { font-size: 17px; color: var(--ink2); max-width: 540px; line-height: 1.7; margin-top: 18px; }
+.section { padding: 88px 40px; max-width: 1120px; margin: 0 auto; }
+.section-sub { font-size: 17px; color: var(--ink2); max-width: 560px; line-height: 1.65; margin-top: 16px; }
 
 /* ── Icons (SVG sprite) ── */
 svg.icon {
-  width: 24px; height: 24px;
+  width: 22px; height: 22px;
   fill: none; stroke: currentColor;
-  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
   flex-shrink: 0; display: block;
 }
-svg.icon-sm { width: 18px; height: 18px; }
+svg.icon-sm { width: 17px; height: 17px; }
 .icon-tile {
-  width: 44px; height: 44px; border-radius: 11px;
+  width: 40px; height: 40px; border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
-  background: var(--accent-dim); color: var(--accent2);
+  background: var(--accent-dim); color: var(--accent);
   margin-bottom: 18px;
 }
 
-/* ── Buttons ── */
+/* ── Buttons ──
+   Flat. Primary is solid ink-accent; ghost is a hairline. No
+   lift, no glow, a single colour change on hover. */
 .btn {
   font-family: var(--font-body);
   font-size: 14px; font-weight: 600;
-  padding: 10px 22px; border-radius: 9px;
+  padding: 11px 22px; border-radius: 6px;
   cursor: pointer; text-decoration: none;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border: none; transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+  border: 1px solid transparent; transition: background 0.18s, border-color 0.18s, color 0.18s;
 }
-.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 2px 12px rgba(138,43,226,0.25); }
-.btn-primary:hover { background: var(--accent-deep); box-shadow: 0 6px 22px rgba(138,43,226,0.4); transform: translateY(-1.5px); }
-.btn-primary:active { transform: translateY(0); box-shadow: 0 2px 12px rgba(138,43,226,0.25); }
-.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--border2); }
-.btn-ghost:hover { border-color: var(--accent2); color: var(--ink); }
-.btn-big { font-size: 16px; padding: 15px 32px; border-radius: 11px; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-deep); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--border2); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-big { font-size: 16px; padding: 14px 30px; }
 
-/* ── Nav ── */
+/* ── Nav ──
+   Solid paper bar with a hairline base. No blur, no translucency. */
 .site-nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 40px; height: var(--nav-h);
-  background: rgba(22,21,19,0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 .nav-logo { display: flex; align-items: center; text-decoration: none; }
-.nav-logo img { height: 48px; width: auto; }
+.nav-logo img { height: 40px; width: auto; }
 .nav-name {
-  font-size: 17px; font-weight: 800; letter-spacing: 0.08em;
-  color: var(--ink); margin-left: 14px; padding-left: 14px;
-  border-left: 1.5px solid var(--border2);
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 800; letter-spacing: 0.02em;
+  color: var(--ink); margin-left: 13px; padding-left: 13px;
+  border-left: 1px solid var(--border2);
   white-space: nowrap; text-transform: lowercase;
 }
-.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
 .nav-links a {
   font-size: 14px; font-weight: 500; color: var(--ink2);
-  text-decoration: none; transition: color 0.2s;
+  text-decoration: none; transition: color 0.18s;
 }
 .nav-links a:hover { color: var(--ink); }
-/* Secondary tier: only surfaces inside the mobile menu sheet */
 .nav-only-mobile, .nav-legal { display: none; }
 
-/* ── Overflow menu (priority+ nav) ──
-   Appears only at widths where the bar has had to drop a link, and holds
-   exactly those links plus Contact. Hidden entirely on mobile, where the
-   full-screen sheet already lists everything. */
+/* ── Overflow "More" menu (priority+ nav) ── */
 .nav-more { display: none; position: relative; }
 .nav-more-btn {
   font-family: var(--font-body); font-size: 14px; font-weight: 500;
   color: var(--ink2); background: none; border: none; cursor: pointer;
   display: inline-flex; align-items: center; gap: 6px; padding: 0;
-  transition: color 0.2s;
+  transition: color 0.18s;
 }
-.nav-more-btn svg { width: 11px; height: 11px; transition: transform 0.25s ease; }
+.nav-more-btn svg { width: 11px; height: 11px; transition: transform 0.22s ease; }
 .nav-more-btn:hover, .nav-more.open .nav-more-btn { color: var(--ink); }
 .nav-more.open .nav-more-btn svg { transform: rotate(180deg); }
 .nav-more-menu {
-  position: absolute; top: calc(100% + 16px); right: 0;
-  min-width: 178px; display: flex; flex-direction: column; gap: 2px;
+  position: absolute; top: calc(100% + 14px); right: 0;
+  min-width: 180px; display: flex; flex-direction: column; gap: 1px;
   background: var(--card); border: 1px solid var(--border2);
-  border-radius: var(--radius-sm); padding: 8px;
-  box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+  border-radius: var(--radius-sm); padding: 7px;
+  box-shadow: 0 14px 34px rgba(23,21,15,0.12);
   opacity: 0; visibility: hidden; transform: translateY(-6px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
 }
 .nav-more.open .nav-more-menu { opacity: 1; visibility: visible; transform: none; }
 .nav-more-menu a {
-  display: block; padding: 9px 12px; border-radius: 7px;
+  display: block; padding: 9px 12px; border-radius: 4px;
   font-size: 14px; font-weight: 500; color: var(--ink2); text-decoration: none;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.18s, color 0.18s;
 }
-.nav-more-menu a:hover { background: rgba(255,255,255,0.06); color: var(--ink); }
+.nav-more-menu a:hover { background: var(--bg2); color: var(--ink); }
 .nav-more-menu .nav-o1, .nav-more-menu .nav-o2, .nav-more-menu .nav-o3 { display: none; }
 .nav-cta { display: flex; align-items: center; gap: 10px; }
 .burger {
@@ -213,29 +205,31 @@ svg.icon-sm { width: 18px; height: 18px; }
   cursor: pointer; background: none; border: none; padding: 4px;
 }
 .burger span {
-  width: 24px; height: 2.5px; border-radius: 2px;
+  width: 24px; height: 2px; border-radius: 2px;
   background: var(--ink); transition: transform 0.3s, opacity 0.3s;
 }
 .burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
 .burger.active span:nth-child(2) { opacity: 0; }
 .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
 
-/* ── Cards ── */
+/* ── Cards ──
+   A hairline and a flat ground. Hover lifts the border, nothing
+   moves. No shadow in the resting state. */
 .card-base {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  transition: border-color 0.2s;
 }
-.card-base:hover { border-color: rgba(138,43,226,0.35); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,0.25); }
+.card-base:hover { border-color: var(--ink); }
 
 /* ── Forms ── */
 input.field, select.field, textarea.field {
   font-family: var(--font-body);
   font-size: 15px; color: var(--ink); width: 100%;
-  background: var(--bg2); border: 1.5px solid var(--border);
-  border-radius: 9px; padding: 12px 16px;
-  outline: none; transition: border-color 0.2s;
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: 6px; padding: 12px 15px;
+  outline: none; transition: border-color 0.18s;
 }
 input.field::placeholder, textarea.field::placeholder { color: var(--ink3); }
 input.field:focus, select.field:focus, textarea.field:focus { border-color: var(--accent); }
@@ -245,49 +239,43 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.6; }
 .site-footer {
   background: var(--bg);
   border-top: 1px solid var(--border);
-  padding: 64px 40px 32px;
+  padding: 60px 40px 30px;
 }
-.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-inner { max-width: 1120px; margin: 0 auto; }
 .footer-top {
   display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 40px; margin-bottom: 48px;
+  gap: 40px; margin-bottom: 44px;
 }
-.footer-brand img { height: 46px; width: auto; margin-bottom: 12px; }
-.footer-brand p { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 240px; }
+.footer-brand img { height: 40px; width: auto; margin-bottom: 14px; }
+.footer-brand p { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 250px; }
 .footer-col h5 {
   font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--ink3); margin-bottom: 14px;
 }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-.footer-col a { font-size: 13px; color: var(--ink2); text-decoration: none; transition: color 0.2s; }
+.footer-col a { font-size: 13px; color: var(--ink2); text-decoration: none; transition: color 0.18s; }
 .footer-col a:hover { color: var(--ink); }
 .footer-divider { height: 1px; background: var(--border); margin-bottom: 18px; }
 .footer-legal-note {
   font-size: 12px; color: var(--ink3); text-align: center;
-  margin: 0 auto 18px; line-height: 1.6; max-width: 700px;
+  margin: 0 auto 18px; line-height: 1.6; max-width: 720px;
 }
 .footer-bottom {
   display: flex; justify-content: space-between; align-items: center;
   font-size: 12px; color: var(--ink3); flex-wrap: wrap; gap: 8px;
 }
 
-/* ── Reveal on scroll: everything comes INTO FOCUS, like the product ── */
-.reveal { opacity: 0; transform: translateY(18px); filter: blur(7px); transition: opacity 0.65s ease, transform 0.65s ease, filter 0.65s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); filter: blur(6px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+/* ── Reveal on scroll: a quiet fade only, no blur or slide ── */
+.reveal { opacity: 0; transition: opacity 0.5s ease; }
+.reveal.visible { opacity: 1; }
+@keyframes fadeUp { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .reveal { opacity: 1; transition: none; }
   html { scroll-behavior: auto; }
 }
 
-/* ── Responsive ── */
-/* Progressive nav collapse: rather than shrinking type to cram links in,
-   drop the least essential one at each step down. Ranges start at 769px so
-   the mobile sheet below that still lists everything.
-   Drop order: Roadmap, then Guides, then FAQ.
-   Always kept: About, How it works, Color filters, Pricing, Download.
-   Each dropped link reappears inside the "More" menu at the same breakpoint,
-   so nothing is ever unreachable. */
+/* ── Responsive nav collapse (unchanged logic) ──
+   Drop order: Roadmap, Guides, FAQ — each reappears in "More". */
 @media (min-width: 769px) and (max-width: 1200px) {
   .nav-lvl1 { display: none; }
   .nav-more { display: block; }
@@ -306,20 +294,11 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.6; }
   .nav-name { display: none; }
 }
 @media (max-width: 768px) {
-  /* backdrop-filter makes an element a containing block for fixed-position
-     descendants, which would anchor the menu sheet to the nav bar instead of
-     the viewport. Solid background on mobile instead. */
-  .site-nav {
-    padding: 0 20px;
-    background: var(--bg);
-    backdrop-filter: none; -webkit-backdrop-filter: none;
-  }
+  .site-nav { padding: 0 20px; }
   .nav-logo { position: relative; z-index: 95; }
   .burger { display: flex; position: relative; z-index: 96; }
 
-  /* ── Mobile menu: full-screen sheet ──
-     Sits below the fixed nav (z-index 100) so the logo and the burger,
-     which animates into a close icon, stay visible and tappable on top. */
+  /* Mobile menu: full-screen sheet */
   .nav-links {
     position: fixed; inset: 0;
     display: flex; flex-direction: column; align-items: stretch;
@@ -329,7 +308,7 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.6; }
     overflow-y: auto; overscroll-behavior: contain;
     z-index: 90;
     opacity: 0; visibility: hidden; transform: translateY(-10px);
-    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s;
   }
   .nav-links.open { opacity: 1; visibility: visible; transform: none; }
 
@@ -337,15 +316,14 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.6; }
   .nav-links a {
     display: block; width: 100%;
     font-family: var(--font-display);
-    font-size: 23px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25;
+    font-size: 24px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
     color: var(--ink);
-    padding: 19px 2px;
-    transition: color 0.2s ease, padding-left 0.2s ease;
+    padding: 18px 2px;
+    transition: color 0.18s ease, padding-left 0.18s ease;
   }
-  .nav-links a:hover, .nav-links a:active { color: var(--accent2); padding-left: 8px; }
+  .nav-links a:hover, .nav-links a:active { color: var(--accent); padding-left: 8px; }
 
   .nav-links .nav-only-mobile { display: block; }
-  /* Legal links sit quieter than the rest, as a footer to the sheet */
   .nav-links .nav-legal {
     display: flex; flex-wrap: wrap; gap: 8px 22px;
     border-bottom: none; padding: 26px 2px 0;
@@ -357,48 +335,40 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.6; }
   }
   .nav-links .nav-legal a:hover, .nav-links .nav-legal a:active { color: var(--ink2); padding-left: 0; }
 
-  /* Primary action pinned to the bottom of the sheet.
-     .nav-cta follows .nav-links in the DOM, so the sibling selector
-     reaches it without touching markup on any page. */
   .nav-cta { display: none; }
   .nav-links.open ~ .nav-cta {
     display: flex; flex-direction: column; gap: 10px;
     position: fixed; left: 0; right: 0; bottom: 0;
-    padding: 34px 22px 32px;
-    /* fades the list out beneath it on shorter screens where the sheet scrolls */
+    padding: 30px 22px 30px;
     background: linear-gradient(to bottom, transparent, var(--bg) 38%);
     z-index: 95;
-    animation: navItemIn 0.4s ease both 0.26s;
+    animation: navItemIn 0.4s ease both 0.22s;
   }
   .nav-links.open ~ .nav-cta .btn {
-    width: 100%; padding: 16px 24px; font-size: 16px; border-radius: 11px;
+    width: 100%; padding: 15px 24px; font-size: 16px;
   }
 
-  /* Links cascade in rather than appearing all at once */
   .nav-links.open li { animation: navItemIn 0.4s ease both; }
   .nav-links.open li:nth-child(1) { animation-delay: 0.03s; }
-  .nav-links.open li:nth-child(2) { animation-delay: 0.07s; }
-  .nav-links.open li:nth-child(3) { animation-delay: 0.11s; }
-  .nav-links.open li:nth-child(4) { animation-delay: 0.15s; }
-  .nav-links.open li:nth-child(5) { animation-delay: 0.19s; }
-  .nav-links.open li:nth-child(6) { animation-delay: 0.23s; }
-  .nav-links.open li:nth-child(7) { animation-delay: 0.27s; }
-  .nav-links.open li:nth-child(8) { animation-delay: 0.31s; }
-  .nav-links.open li:nth-child(9) { animation-delay: 0.35s; }
+  .nav-links.open li:nth-child(2) { animation-delay: 0.06s; }
+  .nav-links.open li:nth-child(3) { animation-delay: 0.09s; }
+  .nav-links.open li:nth-child(4) { animation-delay: 0.12s; }
+  .nav-links.open li:nth-child(5) { animation-delay: 0.15s; }
+  .nav-links.open li:nth-child(6) { animation-delay: 0.18s; }
+  .nav-links.open li:nth-child(7) { animation-delay: 0.21s; }
+  .nav-links.open li:nth-child(8) { animation-delay: 0.24s; }
+  .nav-links.open li:nth-child(9) { animation-delay: 0.27s; }
   @keyframes navItemIn {
-    from { opacity: 0; transform: translateY(12px); }
+    from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: none; }
   }
 
-  /* Pin the page behind the sheet. Body is fixed with a negative top set in
-     JS so the reading position is held visually and restored on close;
-     hiding overflow alone loses it and snaps the page back to the top. */
   html.nav-open { overflow: hidden; }
   body.nav-open { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden; }
   body.nav-open .site-nav { border-bottom-color: transparent; }
 
-  .section { padding: 64px 20px; }
-  .site-footer { padding: 48px 20px 24px; }
+  .section { padding: 60px 20px; }
+  .site-footer { padding: 46px 20px 24px; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
   .footer-bottom { flex-direction: column; text-align: center; }
 }
@@ -408,12 +378,9 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.6; }
   .nav-links.open li, .nav-links.open ~ .nav-cta { animation: none; }
 }
 
-/* ── Print ──
-   People print or save the legal pages. Give them black on white, no
-   chrome, and visible link targets. */
+/* ── Print ── */
 @media print {
   html, body { background: #fff !important; color: #000 !important; }
-  body::after { display: none !important; }           /* grain overlay */
   .site-nav, .burger, .site-footer, .skip-link,
   .nav-cta, .btn, .faq-cta, .cta-box { display: none !important; }
   main, .legal-section, article { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
@@ -422,5 +389,5 @@ textarea.field { resize: vertical; min-height: 120px; line-height: 1.6; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10px; color: #444; }
   .legal-section { page-break-inside: avoid; border: none !important; }
   .section-number { color: #666 !important; }
-  .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .reveal { opacity: 1 !important; }
 }
