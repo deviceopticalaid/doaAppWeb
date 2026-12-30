@@ -25,35 +25,27 @@
 <link rel="icon" type="image/png" href="assets/img/doaTransparent.png">
 <link rel="apple-touch-icon" href="assets/img/android-chrome-512x512.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://deviceopticalaid.com/guides" />
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <style>
-  main { max-width: 860px; margin: 0 auto; padding: calc(var(--nav-h) + 56px) 40px 100px; }
-  .page-hero { margin-bottom: 56px; animation: fadeUp 0.7s ease both 0.1s; }
-  .page-hero h1 { font-size: clamp(40px, 6vw, 68px); margin-bottom: 20px; }
-  .page-hero .lead { font-size: 19px; color: var(--ink2); line-height: 1.7; max-width: 620px; }
-  .guide-list { display: flex; flex-direction: column; gap: 14px; }
-  .guide-card {
-    display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 30px 34px; text-decoration: none;
-    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  .guide-list { border-bottom: 1px solid var(--border); }
+  main a.guide-card { display: grid; grid-template-columns: 4fr 8fr; column-gap: 64px; padding: 36px 0; border-top: 1px solid var(--border); text-decoration: none; color: inherit; }
+  .guide-tag { grid-column: 1; grid-row: 1; color: var(--ink); }
+  .guide-meta { grid-column: 1; grid-row: 2; font-size: 16px; color: var(--ink3); }
+  .guide-card h2 { grid-column: 2; grid-row: 1; font-size: 28px; }
+  .guide-card:hover h2 { color: var(--accent); }
+  .guide-card p { grid-column: 2; grid-row: 2; max-width: 36em; margin-top: 10px; }
+  .guides-note { margin: 40px 0 0 auto; width: calc((100% - 64px) * 2 / 3); font-size: 16px; color: var(--ink3); }
+  .guides-note p { max-width: 40em; }
+  @media (max-width: 768px) {
+    main a.guide-card { display: flex; flex-direction: column; padding: 28px 0; }
+    .guide-tag { font-size: 16px; margin-bottom: 6px; }
+    .guide-card h2 { font-size: 24px; }
+    .guide-meta { margin-top: 10px; }
+    .guides-note { width: auto; }
   }
-  .guide-card:hover { border-color: rgba(138,43,226,0.4); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,0.25); }
-  .guide-card .guide-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2); margin-bottom: 10px; }
-  .guide-card h2 { font-size: clamp(20px, 3vw, 26px); letter-spacing: -0.5px; color: var(--ink); margin-bottom: 8px; line-height: 1.15; }
-  .guide-card p { font-size: 15px; color: var(--ink2); line-height: 1.7; margin-bottom: 12px; }
-  .guide-card .guide-meta { font-size: 12.5px; color: var(--ink3); }
-  .guides-note {
-    margin-top: 48px; padding: 22px 28px;
-    border-left: 3px solid rgba(138,43,226,0.5); background: var(--accent-dim);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  }
-  .guides-note p { font-size: 14px; color: var(--ink2); line-height: 1.7; }
-  .guides-note a { color: var(--accent2); font-weight: 600; text-decoration: none; }
-  .guides-note a:hover { color: var(--ink); }
-  @media (max-width: 768px) { main { padding: calc(var(--nav-h) + 32px) 20px 80px; } .guide-card { padding: 24px 22px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -102,36 +94,35 @@
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
-<main id="main">
+<main id="main" class="page-main">
   <div class="page-hero">
-    <span class="kicker">Guides</span>
-    <h1>Screens and eyesight, <em>explained honestly.</em></h1>
+    <h1>Screens and eyesight, explained honestly.</h1>
     <p class="lead">Practical reading on what your eyes do at a screen and what genuinely helps. No miracle claims, maths included, and we'll tell you when the answer isn't our product.</p>
   </div>
 
   <div class="guide-list">
-    <a class="guide-card reveal" href="/laptop-without-glasses">
+    <a class="guide-card" href="/laptop-without-glasses">
       <span class="guide-tag">Using screens without glasses</span>
       <h2>Can you use a laptop without glasses?</h2>
       <p>Some people can, some genuinely can't, and the difference is one number: your far point. How to work yours out with a single division, and what actually helps on each side of it.</p>
       <span class="guide-meta">6 minute read · Updated July 2026</span>
     </a>
 
-    <a class="guide-card reveal" href="/screen-blurry-without-glasses">
+    <a class="guide-card" href="/screen-blurry-without-glasses">
       <span class="guide-tag">Fixing a blurry screen</span>
       <h2>Screen blurry without your glasses? Here's what actually helps.</h2>
       <p>Brightness, sharpness sliders, and night mode graded honestly (spoiler: they don't touch optical blur), plus the free fixes that do help and how prescription-based display correction fits in.</p>
       <span class="guide-meta">7 minute read · Updated July 2026</span>
     </a>
 
-    <a class="guide-card reveal" href="/colorblind-settings-windows">
+    <a class="guide-card" href="/colorblind-settings-windows">
       <span class="guide-tag">Color vision</span>
       <h2>Colorblind settings on Windows: what actually helps</h2>
       <p>Four places you can change color on a Windows machine, graded honestly, including where the free built-in filter is genuinely the right answer and why turning up saturation never is.</p>
       <span class="guide-meta">8 minute read · Updated July 2026</span>
     </a>
 
-    <a class="guide-card reveal" href="/astigmatism-screen-use">
+    <a class="guide-card" href="/astigmatism-screen-use">
       <span class="guide-tag">Astigmatism</span>
       <h2>Astigmatism and screens: what actually helps</h2>
       <p>Astigmatism smears in one direction, which is exactly why symmetric display settings can't fix it. What it does to text and lights, what helps day to day, and how CYL/AXIS correction works.</p>

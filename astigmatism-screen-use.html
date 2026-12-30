@@ -25,40 +25,51 @@
 <link rel="icon" type="image/png" href="assets/img/doaTransparent.png">
 <link rel="apple-touch-icon" href="assets/img/android-chrome-512x512.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://deviceopticalaid.com/astigmatism-screen-use" />
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <style>
-  main { max-width: 760px; margin: 0 auto; padding: calc(var(--nav-h) + 48px) 40px 100px; }
-  .crumb { font-size: 13px; color: var(--ink3); margin-bottom: 28px; display: block; animation: fadeUp 0.6s ease both; }
-  .crumb a { color: var(--accent2); text-decoration: none; }
-  .crumb a:hover { color: var(--ink); }
-  article h1 { font-size: clamp(34px, 5vw, 54px); margin-bottom: 18px; animation: fadeUp 0.7s ease both 0.05s; }
-  .article-meta { font-size: 13px; color: var(--ink3); margin-bottom: 40px; animation: fadeUp 0.7s ease both 0.1s; }
-  article .lead { font-size: 18px; color: var(--ink2); line-height: 1.8; margin-bottom: 36px; }
-  article h2 { font-size: 24px; letter-spacing: -0.5px; margin: 46px 0 14px; }
-  article p { font-size: 16px; color: var(--ink2); line-height: 1.85; margin-bottom: 16px; }
-  article p strong { color: var(--ink); font-weight: 600; }
-  article a { color: var(--accent2); text-decoration: none; }
-  article a:hover { color: var(--ink); }
-  article ul { margin: 0 0 16px 20px; color: var(--ink2); line-height: 1.8; font-size: 16px; }
-  article li { margin-bottom: 10px; }
-  article li strong { color: var(--ink); font-weight: 600; }
-  .callout { background: var(--card); border: 1px solid rgba(138,43,226,0.32); border-radius: var(--radius); padding: 24px 28px; margin: 28px 0; }
-  .callout .label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent2); margin-bottom: 10px; }
-  .callout p { color: var(--ink); margin: 0; }
-  .cta-box { background: var(--accent-dim); border: 1px solid rgba(138,43,226,0.3); border-radius: var(--radius); padding: 30px 34px; margin: 48px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .cta-box h3 { font-size: 20px; font-weight: 800; font-family: var(--font-display); letter-spacing: -0.3px; margin: 0 0 6px; }
-  .cta-box p { font-size: 14px; margin: 0; }
-  .related { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border); }
-  .related h3 { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin: 0 0 16px; }
-  .related-links { display: flex; flex-direction: column; gap: 10px; }
-  .related-links a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 22px; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; transition: border-color 0.25s; }
-  .related-links a:hover { border-color: rgba(138,43,226,0.4); }
-  .related-links a span { display: block; font-size: 13px; font-weight: 400; color: var(--ink3); margin-top: 3px; }
-  .article-disclaim { margin-top: 40px; font-size: 12.5px; color: var(--ink3); line-height: 1.6; padding-top: 20px; border-top: 1px solid var(--border); }
-  @media (max-width: 768px) { main { padding: calc(var(--nav-h) + 32px) 20px 80px; } }
+  /* Article: crumb and date in the left third, text in the right two thirds */
+  .page-main { display: grid; grid-template-columns: 4fr 8fr; column-gap: 64px; }
+  .crumb { grid-column: 1; font-size: 16px; color: var(--ink3); }
+  article { grid-column: 2; max-width: 40em; }
+  article h1 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.08; }
+  .article-meta { font-size: 16px; color: var(--ink3); margin: 20px 0 40px; }
+  article .lead { font-size: 21px; line-height: 1.5; color: var(--ink); margin-bottom: 36px; }
+  article h2 { font-size: 30px; margin: 56px 0 14px; }
+  article h3 { margin: 32px 0 8px; }
+  article p { margin-bottom: 18px; }
+  article p strong, article li strong { color: var(--ink); font-weight: 600; }
+  article ul { margin: 0 0 18px 1.2em; }
+  article li { margin-bottom: 12px; }
+  article li::marker { color: var(--ink3); }
+  .callout { background: var(--bg2); padding: 28px 32px; margin: 36px 0; }
+  .callout .label { display: block; font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .callout p { margin: 0; }
+  .callout p + p { margin-top: 12px; }
+  .fp-table { width: 100%; border-collapse: collapse; margin: 28px 0 32px; }
+  .fp-table th, .fp-table td { text-align: left; padding: 13px 16px 13px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .fp-table th { font-size: 16px; font-weight: 400; color: var(--ink3); border-bottom-color: var(--ink); }
+  .fp-table td:first-child { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .verdict { font-size: 17px; font-weight: 400; margin-left: 8px; }
+  .verdict.no { color: var(--red); }
+  .verdict.partial { color: var(--yellow); }
+  .verdict.yes { color: var(--green); }
+  .path { color: var(--ink); font-weight: 600; }
+  .article-disclaim { margin-top: 48px; font-size: 16px; color: var(--ink3); }
+  .cta-box { background: var(--ink); color: #c6c9d0; padding: 40px; margin-top: 72px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+  .cta-box h3 { color: #fff; font-size: 26px; margin: 0 0 4px; letter-spacing: -0.015em; }
+  .cta-box p { margin: 0; color: #c6c9d0; }
+  .cta-box .btn { background: #fff; color: var(--ink); }
+  .cta-box .btn:hover { background: #ddd2f2; }
+  .related { margin-top: 72px; }
+  .related h3 { font-size: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+  main .related-links a { display: block; padding: 18px 0; border-bottom: 1px solid var(--border); font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .related-links a:hover { color: var(--accent); }
+  .related-links a span { display: block; font-size: 17px; font-weight: 400; color: var(--ink2); margin-top: 2px; }
+  @media (max-width: 960px) { .page-main { display: block; } .crumb { display: block; margin-bottom: 24px; } }
+  @media (max-width: 768px) { .cta-box, .callout { padding: 28px 22px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -122,7 +133,7 @@
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
-<main id="main">
+<main id="main" class="page-main">
   <span class="crumb"><a href="/guides">Guides</a> / Astigmatism and screens</span>
 
   <article>

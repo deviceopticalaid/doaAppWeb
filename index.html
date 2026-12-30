@@ -25,243 +25,139 @@
 <link rel="icon" type="image/png" href="assets/img/doaTransparent.png">
 <link rel="apple-touch-icon" href="assets/img/android-chrome-512x512.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://deviceopticalaid.com/" />
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <style>
-  /* ── HERO ── */
-  .hero {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: calc(var(--nav-h) + 72px) 40px 72px;
-    text-align: center; position: relative;
-  }
-  .hero > * { position: relative; }
-  .hero .kicker { margin-bottom: 24px; }
-  .hero h1 { max-width: 900px; margin-bottom: 24px; }
+  section + section { border-top: 1px solid var(--border); }
+  .band { padding: 104px 0; }
 
-  /* "glasses" is the accent word — set in the accent, with a hairline
-     underline that stands in for the correction. No motion. */
-  .deblur {
-    display: inline-block;
-    color: var(--accent);
-    box-shadow: inset 0 -0.08em 0 rgba(90,46,166,0.22);
-  }
+  /* Opening */
+  .open { padding-top: calc(var(--nav-h) + 72px); }
+  .open-top { display: grid; grid-template-columns: 7fr 5fr; column-gap: 64px; align-items: start; }
+  .open-top h1 { margin-top: -0.1em; }
+  .open-top p { font-size: 21px; line-height: 1.5; }
+  .open-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .open-top .fine { font-size: 15px; color: var(--ink3); margin-top: 18px; }
 
-  .hero-sub { font-size: clamp(16px, 2vw, 19px); color: var(--ink2); max-width: 540px; margin-bottom: 14px; line-height: 1.6; }
-  .non-medical-note { font-size: 12px; color: var(--ink3); margin-bottom: 30px; }
-  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-  .hero-expect-link {
-    margin-top: 22px; font-size: 13px; color: var(--ink3);
-    text-decoration: none; border-bottom: 1px solid var(--border2);
-    padding-bottom: 1px; transition: color 0.18s, border-color 0.18s;
-  }
-  .hero-expect-link:hover { color: var(--accent); border-color: var(--accent); }
+  /* Focus demo: blur computed from prescription and distance */
+  .focus { margin-top: 72px; display: grid; grid-template-columns: 8fr 4fr; border: 1px solid var(--ink); }
+  .focus-page { padding: 48px 52px 56px; overflow: hidden; min-height: 400px; }
+  .focus-page div { transition: filter 0.12s linear; }
+  .focus-page strong { display: block; font-size: 38px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: var(--ink); margin-bottom: 22px; }
+  .focus-page p { color: var(--ink); font-size: 21px; line-height: 1.55; max-width: 33em; }
+  .focus-page p + p { margin-top: 18px; }
+  .focus-page small { display: block; font-size: 16px; color: var(--ink2); margin-top: 28px; }
+  .focus-side { background: var(--bg2); border-left: 1px solid var(--ink); padding: 32px; display: flex; flex-direction: column; }
+  .focus-side h2 { font-size: 22px; letter-spacing: -0.01em; margin-bottom: 26px; }
+  .focus-side label { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; color: var(--ink); }
+  .focus-side output { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .focus-side input { width: 100%; height: 32px; margin: 2px 0 18px; accent-color: var(--accent); cursor: pointer; }
+  .focus-verdict { font-size: 16px; line-height: 1.5; color: var(--ink); border-top: 1px solid var(--border2); padding-top: 18px; min-height: 9.2em; }
+  .focus-note { font-size: 14px; line-height: 1.45; color: var(--ink3); margin-top: auto; }
 
-  /* ── MOCKUP (dark app window on the light page — deliberate contrast) ── */
-  .hero-mockup { margin-top: 64px; width: 100%; max-width: 900px; }
-  .mockup-window {
-    background: var(--panel); border-radius: 10px; overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.08);
-    box-shadow: 0 30px 60px rgba(23,21,15,0.18);
-    text-align: left;
-  }
-  .mockup-bar {
-    background: var(--panel2); padding: 10px 8px 10px 16px;
-    display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-  .mockup-title { font-size: 12px; font-weight: 600; color: #a7a295; display: flex; align-items: center; gap: 8px; }
-  .mockup-title img { height: 16px; width: auto; }
-  .mockup-winbtns { display: flex; }
-  .mockup-winbtns span {
-    width: 38px; height: 24px; display: flex; align-items: center; justify-content: center;
-    color: #6f6b60; font-size: 11px; font-family: 'Segoe UI', sans-serif;
-  }
-  .mockup-screen { padding: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .m-card { background: var(--panel2); border-radius: 8px; padding: 20px; border: 1px solid rgba(255,255,255,0.06); }
-  .m-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #8d887c; text-transform: uppercase; margin-bottom: 12px; }
-  .m-value { font-family: var(--font-display); font-size: 38px; font-weight: 800; letter-spacing: -0.5px; color: #f5f3ee; }
-  .m-value span { font-size: 14px; color: #a7a295; font-family: var(--font-body); font-weight: 400; }
-  .m-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px; margin-top: 10px; }
-  .m-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .tag-green { background: rgba(52,180,120,0.14); color: #5fcf98; }
-  .tag-purple { background: rgba(150,110,240,0.16); color: #b79bf0; }
+  /* Setup */
+  .setup { list-style: none; counter-reset: n; }
+  .setup li { counter-increment: n; display: grid; grid-template-columns: 56px 1fr; padding: 28px 0; border-top: 1px solid var(--border); }
+  .setup li:first-child { border-top: 0; padding-top: 4px; }
+  .setup li:last-child { padding-bottom: 0; }
+  .setup li::before { content: counter(n); font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--ink3); font-variant-numeric: tabular-nums; }
+  .setup h3 { margin-bottom: 6px; }
+  .setup p { max-width: 34em; }
 
-  /* blur compare slider (inside the dark mockup) */
-  .blur-demo { grid-column: 1/-1; background: var(--panel2); border-radius: 8px; padding: 20px; border: 1px solid rgba(255,255,255,0.06); }
-  .blur-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8d887c; margin-bottom: 8px; }
-  .blur-slider-wrap { position: relative; height: 56px; border-radius: 6px; overflow: hidden; cursor: ew-resize; user-select: none; touch-action: none; }
-  .blur-before { position: absolute; inset: 0; background: #0f0e0a; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
-  .blur-before .blur-text { font-size: 15px; color: #a7a295; filter: blur(3px); text-align: center; padding: 0 14px; pointer-events: none; white-space: nowrap; }
-  .blur-after { position: absolute; inset: 0; left: 0; right: 50%; background: #0f0e0a; border-radius: 6px; overflow: hidden; }
-  .blur-after .blur-text { position: absolute; top: 50%; left: 0; transform: translateY(-50%); font-size: 15px; color: #f5f3ee; filter: none; text-align: center; padding: 0 14px; pointer-events: none; white-space: nowrap; }
-  .blur-handle { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; z-index: 10; cursor: ew-resize; }
-  .blur-handle-line { width: 2px; flex: 1; background: #b79bf0; opacity: 0.55; }
-  .blur-handle-icon { font-size: 13px; color: #b79bf0; background: var(--panel2); border: 1px solid rgba(183,155,240,0.4); border-radius: 100px; padding: 2px 6px; flex-shrink: 0; }
-  .blur-legend { display: flex; justify-content: space-between; margin-top: 8px; }
-  .blur-legend span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8d887c; }
-  .swatch-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; }
+  /* Five kinds of blur */
+  .kinds { width: 100%; border-collapse: collapse; margin-top: 48px; }
+  .kinds th { text-align: left; font-size: 16px; font-weight: 400; color: var(--ink3); padding: 0 32px 12px 0; border-bottom: 1px solid var(--ink); }
+  .kinds td { padding: 30px 32px 30px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .kinds td:nth-child(1) { width: 36%; }
+  .kinds td:nth-child(3) { width: 17%; padding-right: 0; color: var(--ink); }
+  .kinds h3 { margin-bottom: 4px; }
+  .sample { font-size: 22px; line-height: 1.35; color: var(--ink); }
+  .s-near { filter: blur(1.9px); }
+  .s-far  { filter: blur(1.4px); }
+  .s-read { font-size: 15px; filter: blur(1.1px); }
+  .s-ast  { filter: url(#smear); }
+  .s-dbl  { text-shadow: 6px 4px 0 rgba(17,18,20,0.36); }
+  .after-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; }
+  .after-kinds h3 { margin-bottom: 6px; }
 
-  /* ── FOUNDER NOTE ── */
-  .founder-note { max-width: 680px; margin: 0 auto; padding: 72px 24px 8px; text-align: center; }
-  .founder-note p { font-size: clamp(18px, 2.4vw, 23px); color: var(--ink); line-height: 1.5; font-weight: 500; margin-bottom: 18px; font-family: var(--font-display); letter-spacing: -0.01em; }
-  .founder-note span { font-size: 13px; color: var(--ink3); letter-spacing: 0.04em; }
+  /* Expectations */
+  .expect { background: var(--bg2); }
+  .terms > div { padding: 28px 0; border-top: 1px solid var(--border2); }
+  .terms > div:first-child { border-top: 0; padding-top: 4px; }
+  .terms > div:last-child { padding-bottom: 0; }
+  .terms dt { font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .terms dd { max-width: 38em; }
+  .aside-link { margin-top: 20px; }
 
-  /* ── STAT BREAK (the one near-black band) ── */
-  .stat-break { background: var(--panel); padding: 84px 40px; }
-  .stat-inner { max-width: 960px; margin: 0 auto 24px; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; }
-  .stat-rule { width: 1px; height: 76px; background: rgba(255,255,255,0.14); }
-  .stat-item { padding: 0 40px; text-align: center; }
-  .stat-num { display: block; font-family: var(--font-display); font-size: clamp(56px, 8vw, 92px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #f7f5ef; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
-  .stat-item p { font-size: 14px; color: #b0aa9c; line-height: 1.6; max-width: 210px; margin: 0 auto; }
-  .stat-source { text-align: center; font-size: 11px; color: #8d887c; }
-  .stat-source a { color: #b0aa9c; text-decoration: underline; text-underline-offset: 2px; }
-  .stat-source a:hover { color: #f7f5ef; }
+  /* Plates */
+  .plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 56px; }
+  .filter-plate-lg { display: block; width: 100%; max-width: 280px; height: auto; margin-bottom: 24px; }
+  .plates h3 { margin-bottom: 6px; }
+  .plates p { font-size: 17px; }
 
-  /* ── STEPS ── */
-  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 52px; }
-  .step-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; transition: border-color 0.2s; }
-  .step-card:hover { border-color: var(--ink); }
-  .step-num { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 20px; display: block; }
-  .step-card h3 { font-size: 19px; font-weight: 600; margin: 0 0 10px; }
-  .step-card p { font-size: 15px; color: var(--ink2); line-height: 1.65; }
+  /* Pricing */
+  .plans { width: 100%; border-collapse: collapse; }
+  .plans th, .plans td { text-align: left; padding: 14px 24px 14px 0; border-bottom: 1px solid var(--border); vertical-align: top; font-weight: 400; }
+  .plans tbody th { color: var(--ink2); width: 36%; }
+  .plans td { color: var(--ink); }
+  .plans thead th { padding-bottom: 24px; border-bottom-color: var(--ink); color: var(--ink2); font-size: 16px; line-height: 1.45; }
+  .plans thead b { display: block; font-size: 20px; font-weight: 600; color: var(--ink); }
+  .plans thead span { display: block; font-size: 44px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+  .plans tfoot td { border: 0; padding-top: 24px; }
+  .plan-note { font-size: 16px; color: var(--ink3); margin-top: 8px; }
+  .earn { margin-top: 88px; }
+  .earn ol { padding-left: 1.2em; display: grid; gap: 8px; margin: 4px 0 20px; }
+  .earn li::marker { color: var(--ink3); }
 
-  /* ── WHAT TO EXPECT ── */
-  .expect-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .expect-callout { margin-top: 44px; max-width: 740px; border-left: 2px solid var(--accent); padding: 4px 0 4px 28px; }
-  .expect-callout p { font-size: clamp(16px, 2vw, 18px); color: var(--ink2); line-height: 1.75; }
-  .expect-callout p + p { margin-top: 28px; }
-  .expect-callout p strong { color: var(--ink); font-weight: 700; }
-  .expect-callout em { color: var(--ink); font-style: normal; font-weight: 600; }
-  .expect-footer { margin-top: 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 20px 24px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); }
-  .expect-footer p { font-size: 14px; color: var(--ink2); flex: 1; min-width: 240px; }
-  .expect-faq-link { font-size: 14px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; transition: color 0.18s; }
-  .expect-faq-link:hover { color: var(--accent-deep); }
+  /* Questions */
+  .qs details { border-top: 1px solid var(--border); }
+  .qs details:last-of-type { border-bottom: 1px solid var(--border); }
+  .qs summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 20px 0; font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+  .qs summary::-webkit-details-marker { display: none; }
+  .qs summary::after { content: '+'; font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--ink3); flex: none; }
+  .qs details[open] summary::after { content: '\2212'; }
+  .qs summary:hover { color: var(--accent); }
+  .qs details p { padding: 0 48px 24px 0; max-width: 38em; }
 
-  /* ── FEATURES ── */
-  .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 52px; }
-  .feature-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; transition: border-color 0.2s; }
-  .feature-card:hover { border-color: var(--ink); }
-  .feature-card.wide { grid-column: 1/-1; }
-  .feature-card h3 { font-size: 19px; font-weight: 600; margin-bottom: 8px; }
-  .feature-card p { font-size: 15px; color: var(--ink2); line-height: 1.65; }
-  .feature-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-  .chip { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 100px; border: 1px solid var(--border2); color: var(--ink2); }
-  .privacy-bar { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 30px; margin-top: 26px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
-  .privacy-bar .icon-tile { margin-bottom: 0; }
-  .privacy-bar h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
-  .privacy-bar p { font-size: 14px; color: var(--ink2); line-height: 1.65; }
-  .privacy-list { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .privacy-tag { font-size: 12px; font-weight: 600; padding: 4px 12px; background: var(--accent-dim); color: var(--accent); border-radius: 100px; border: 1px solid var(--border2); }
+  .maker { background: var(--ink); color: #fff; }
+  .maker blockquote { font-size: clamp(24px, 2.7vw, 34px); line-height: 1.35; letter-spacing: -0.015em; max-width: 27em; }
+  .maker footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 40px; color: #b9bcc4; }
+  .maker .btn { background: #fff; color: var(--ink); }
+  .maker .btn:hover { background: #ddd2f2; }
+  section.maker { border-top: 0; }
 
-  /* ── VISION TYPES ── */
-  .vt-section { background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .vt-list { margin-top: 52px; }
-  .vt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 80px; align-items: center; padding: 52px 0; border-bottom: 1px solid var(--border); }
-  .vt-row:first-child { padding-top: 0; }
-  .vt-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .vt-row.reverse .vt-visual-wrap { order: 2; }
-  .vt-row.reverse .vt-text { order: 1; }
-  .vt-visual-wrap { display: flex; justify-content: center; align-items: center; }
-  .vt-visual { width: 100%; max-width: 320px; height: auto; display: block; border-radius: 10px; }
-  .vt-text h4 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: var(--ink); margin-bottom: 12px; font-family: var(--font-display); letter-spacing: -0.01em; }
-  .vt-text p { font-size: 16px; color: var(--ink2); line-height: 1.7; }
-  .self-test { margin-top: 40px; max-width: 740px; padding: 26px 30px; background: var(--bg2); border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: var(--radius); }
-  .self-test-label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-  .self-test p { font-size: 16.5px; color: var(--ink); line-height: 1.7; }
-  .afford-note { margin-top: 20px; padding: 18px 24px; border-left: 2px solid var(--border2); background: var(--bg2); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
-  .afford-note p { font-size: 14px; color: var(--ink2); line-height: 1.6; }
-  .afford-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .afford-note a:hover { color: var(--accent-deep); }
-
-  /* ── COLOR FILTERS ── */
-  .filters-list { margin-top: 52px; }
-  .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 80px; align-items: center; padding: 52px 0; border-bottom: 1px solid var(--border); }
-  .filter-row:first-child { padding-top: 0; }
-  .filter-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .filter-row.reverse .filter-plate-wrap { order: 2; }
-  .filter-row.reverse .filter-text { order: 1; }
-  .filter-plate-wrap { display: flex; justify-content: center; }
-  .filter-plate-lg { width: 220px; height: 220px; display: block; opacity: 0; transition: opacity 0.5s ease; }
-  .filter-plate-lg.grown { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .filter-plate-lg { opacity: 1; transition: none; } }
-  .filter-text h4 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: var(--ink); margin-bottom: 12px; font-family: var(--font-display); letter-spacing: -0.01em; }
-  .filter-text p { font-size: 16px; color: var(--ink2); line-height: 1.7; }
-
-  /* ── PRICING ── */
-  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 52px; }
-  .pricing-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 34px; position: relative; }
-  .pricing-card.featured { border: 1px solid var(--ink); }
-  .featured-badge { position: absolute; top: -12px; left: 34px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 14px; border-radius: 100px; white-space: nowrap; }
-  .pricing-name { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
-  .pricing-price { font-family: var(--font-display); font-size: 50px; line-height: 1; margin-bottom: 4px; letter-spacing: -1.5px; font-weight: 800; color: var(--ink); }
-  .pricing-period { font-size: 14px; color: var(--ink3); margin-bottom: 4px; }
-  .pricing-yearly { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 20px; }
-  .pricing-divider { height: 1px; background: var(--border); margin: 22px 0; }
-  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
-  .pricing-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--ink2); }
-  .pricing-features li svg { color: var(--accent); margin-top: 3px; }
-  .pricing-features li.no { color: var(--ink3); }
-  .pricing-features li.no svg { color: var(--ink3); }
-  .btn-pricing { width: 100%; }
-  .pricing-handled { font-size: 12px; color: var(--ink3); text-align: center; margin-top: 10px; }
-
-  /* ── FREE PREMIUM (light band) ── */
-  .freepremium-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .gradient-divider { display: none; }
-  .steps-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 52px; }
-  .flow-step { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 22px; transition: border-color 0.2s; }
-  .flow-step:hover { border-color: var(--ink); }
-  .flow-step-num { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
-  .flow-step h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; line-height: 1.3; }
-  .flow-step p { font-size: 13px; color: var(--ink2); line-height: 1.6; }
-  .flow-reward { margin-top: 20px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 30px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .flow-reward-left { display: flex; align-items: center; gap: 18px; }
-  .flow-reward-left .icon-tile { margin-bottom: 0; }
-  .flow-reward-text h4 { font-size: 18px; font-weight: 800; color: var(--ink); font-family: var(--font-display); letter-spacing: -0.01em; margin-bottom: 4px; }
-  .flow-reward-text p { font-size: 14px; color: var(--ink2); line-height: 1.6; }
-  .flow-reward-text p strong { color: var(--green); }
-
-  /* ── FAQ PREVIEW ── */
-  .faq-list { margin-top: 52px; display: flex; flex-direction: column; gap: 8px; }
-  .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; transition: border-color 0.2s; }
-  .faq-item:hover { border-color: var(--border2); }
-  .faq-item.open { border-color: var(--ink); }
-  .faq-q { width: 100%; padding: 19px 22px; text-align: left; background: none; border: none; font-family: var(--font-body); font-size: 16px; font-weight: 600; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  .faq-q .arrow { transition: transform 0.25s; color: var(--accent); flex-shrink: 0; }
-  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.25s; font-size: 15px; color: var(--ink2); line-height: 1.7; padding: 0 22px; }
-  .faq-item.open .faq-a { max-height: 340px; padding: 0 22px 20px; }
-  .faq-item.open .arrow { transform: rotate(180deg); }
-
-  /* decorative ghost chart removed */
-  .ghost-chart { display: none; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    .vt-row { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
-    .vt-row.reverse .vt-visual-wrap, .vt-row.reverse .vt-text { order: unset; }
-    .vt-visual { max-width: 280px; margin: 0 auto; }
-    .steps-flow { grid-template-columns: 1fr 1fr; }
-    .stat-inner { grid-template-columns: 1fr; gap: 32px; }
-    .stat-rule { width: 48px; height: 1px; justify-self: center; }
-    .stat-item { padding: 0 24px; }
-    .stat-item p { max-width: 320px; }
+  @media (max-width: 960px) {
+    .open-top { grid-template-columns: 1fr; row-gap: 28px; }
+    .focus { grid-template-columns: 1fr; }
+    .focus-side { border-left: 0; border-top: 1px solid var(--ink); }
+    .focus-verdict { min-height: 0; margin-bottom: 24px; }
   }
   @media (max-width: 768px) {
-    .hero { padding: calc(var(--nav-h) + 32px) 20px 56px; }
-    .steps-grid, .features-grid, .pricing-grid { grid-template-columns: 1fr; }
-    .filter-row { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
-    .filter-row.reverse .filter-plate-wrap, .filter-row.reverse .filter-text { order: unset; }
-    .filter-plate-lg { width: 180px; height: 180px; }
-    .feature-card.wide { grid-column: auto; }
-    .mockup-screen { grid-template-columns: 1fr; }
-    .privacy-bar { grid-template-columns: 1fr; }
-    .stat-break { padding: 56px 24px; }
-  }
-  @media (max-width: 600px) {
-    .steps-flow { grid-template-columns: 1fr; }
-    .expect-callout { padding-left: 20px; }
+    .band { padding: 72px 0; }
+    .open { padding-top: calc(var(--nav-h) + 40px); }
+    .open-top p { font-size: 19px; }
+    .focus { margin-top: 48px; }
+    .focus-page { padding: 28px 22px 32px; min-height: 0; }
+    .focus-page strong { font-size: 27px; }
+    .focus-page p { font-size: 18px; }
+    .focus-side { padding: 24px 22px; }
+    .setup li { grid-template-columns: 36px 1fr; }
+    .kinds thead { display: none; }
+    .kinds, .kinds tbody, .kinds tr, .kinds td { display: block; width: auto !important; }
+    .kinds tr { padding: 26px 0; border-top: 1px solid var(--border); }
+    .kinds td { padding: 0; border: 0; }
+    .kinds td + td { margin-top: 14px; }
+    .kinds td:nth-child(3)::before { content: 'You enter: '; color: var(--ink3); }
+    .after-kinds { grid-template-columns: 1fr; gap: 32px; }
+    .plates { grid-template-columns: 1fr; gap: 40px; }
+    .filter-plate-lg { max-width: 200px; margin-bottom: 16px; }
+    .plans tbody th { width: 34%; }
+    .plans th, .plans td { padding-right: 12px; font-size: 16px; }
+    .plans thead span { font-size: 32px; }
+    .plans .btn { padding: 11px 14px; }
+    .qs details p { padding-right: 0; }
   }
 </style>
 <script type="application/ld+json">
@@ -361,391 +257,109 @@
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
-<section class="hero" id="main">
-  <span class="kicker"><b>Beta</b> · Now live on Windows</span>
-  <h1>Your screen,<br>without your <span class="deblur">glasses.</span></h1>
-  <p class="hero-sub">Take your glasses off and still read your screen comfortably. Type in your prescription once, and DOA adjusts the display to suit your eyes. That's the whole idea.</p>
-  <span class="non-medical-note">Display accessibility tool · Not a medical device · Does not replace eye care</span>
-  <div class="hero-actions">
-    <a href="/download" class="btn btn-primary btn-big">Get started</a>
-    <a href="#how-it-works" class="btn btn-ghost btn-big">See how it works</a>
-  </div>
-  <a href="#what-to-expect" class="hero-expect-link">The effect is subtle by design. Read what to expect &darr;</a>
-  <div class="hero-mockup">
-    <div class="mockup-window">
-      <div class="mockup-bar">
-        <span class="mockup-title"><img src="assets/img/doaTransparent.png" alt="" width="500" height="500" loading="lazy" decoding="async"> Device Optical Aid · Display profile</span>
-        <span class="mockup-winbtns"><span>─</span><span>□</span><span>✕</span></span>
+<main id="main">
+
+<section class="open">
+  <div class="wrap">
+    <div class="open-top">
+      <h1>Your screen, without your glasses.</h1>
+      <div>
+        <p>DOA is a Windows app that adjusts your display to your glasses prescription, so you can take them off and still read comfortably. You enter your numbers once and it works in every app.</p>
+        <div class="open-actions">
+          <a href="/download" class="btn btn-primary btn-big">Download for Windows</a>
+          <a href="#what-to-expect" class="btn btn-ghost btn-big">What to expect</a>
+        </div>
+        <p class="fine">Free to start, in beta. A display accessibility tool, not a medical device. It does not replace eye care.</p>
       </div>
-      <div class="mockup-screen">
-        <div class="m-card">
-          <div class="m-label">Active Profile</div>
-          <div class="m-value">−3.25 <span>SPH</span></div>
-          <span class="m-tag tag-green">Display active</span>
+    </div>
+
+    <div class="focus">
+      <div class="focus-page">
+        <div id="focusText">
+          <strong>Notes from Thursday&rsquo;s meeting</strong>
+          <p>We agreed to move the launch to the 14th so the translations can be checked properly. Amina will send the revised timeline by Friday, and everyone should add comments before noon on Monday.</p>
+          <p>The room for next week has changed. We are in 214, not 241, and the call starts at 3:30.</p>
+          <small>Attachments: timeline_v3.pdf, budget-notes.docx, room-map.png</small>
         </div>
-        <div class="m-card">
-          <div class="m-label">Astigmatism</div>
-          <div class="m-value">−1.50 <span>CYL @ 90°</span></div>
-          <span class="m-tag tag-purple">Adjustment on</span>
-        </div>
-        <div class="blur-demo">
-          <div class="blur-lbl">Drag to compare</div>
-          <div class="blur-slider-wrap" id="blurSlider">
-            <div class="blur-before">
-              <div class="blur-text">Reading without DOA. Harder to focus on small text.</div>
-            </div>
-            <div class="blur-after" id="blurAfter">
-              <div class="blur-text">Reading without DOA. Harder to focus on small text.</div>
-            </div>
-            <div class="blur-handle" id="blurHandle">
-              <div class="blur-handle-line"></div>
-              <div class="blur-handle-icon">⟺</div>
-              <div class="blur-handle-line"></div>
-            </div>
-          </div>
-          <div class="blur-legend">
-            <span>Without DOA</span>
-            <span>With DOA</span>
-          </div>
-          <p style="font-size:10px;color:var(--ink3);margin-top:10px;">Illustration only. The real display effect can't be screen-captured.</p>
-        </div>
-        <div class="m-card">
-          <div class="m-label">Performance</div>
-          <div class="m-value">60 <span>fps</span></div>
-          <span class="m-tag tag-green">Real-time</span>
-        </div>
-        <div class="m-card">
-          <div class="m-label">Color Filter</div>
-          <div style="display:flex;gap:8px;margin-top:4px;margin-bottom:12px;">
-            <span class="swatch-dot" style="background:linear-gradient(135deg,#c0392b,#ff6b6b);"></span>
-            <span class="swatch-dot" style="background:linear-gradient(135deg,#27ae60,#6fcf97);"></span>
-            <span class="swatch-dot" style="background:linear-gradient(135deg,#2980b9,#74C0FC);"></span>
-          </div>
-          <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;">Deuteranopia</div>
-          <div style="font-size:11px;color:var(--ink3);margin-bottom:10px;">Color filter mode</div>
-          <span class="m-tag tag-purple">Filter active</span>
-        </div>
+      </div>
+      <div class="focus-side">
+        <h2>What does your screen look like without glasses?</h2>
+        <label for="fSph">Near-sighted prescription <output id="oSph" for="fSph">&minus;3.00</output></label>
+        <input type="range" id="fSph" min="0" max="8" step="0.25" value="3">
+        <label for="fDist">Distance from screen <output id="oDist" for="fDist">50 cm</output></label>
+        <input type="range" id="fDist" min="25" max="90" step="5" value="50">
+        <p class="focus-verdict" id="fVerdict" aria-live="polite">Your eyes focus up to about 33 cm, so a screen at 50 cm is blurry. This is the range where DOA helps most.</p>
+        <p class="focus-note">An estimate of the blur before DOA, in normal light and without astigmatism. It is not an eye test. DOA&rsquo;s own effect can&rsquo;t be shown in a web page.</p>
       </div>
     </div>
   </div>
 </section>
 
-
-<div class="founder-note reveal">
-  <p>"I wear glasses myself. DOA started as a tool I built for my own desk. I was tired of needing them just to glance at my own screen. Everything on this site is me trying to explain, honestly, what it can and can't do."</p>
-  <span>DOA Dev</span>
-</div>
-
-<div class="stat-break">
-  <div class="stat-inner">
-    <div class="stat-item reveal">
-      <span class="stat-num">50%</span>
-      <p>of the world will be near-sighted by 2050, up from a third today</p>
-    </div>
-    <div class="stat-rule"></div>
-    <div class="stat-item reveal" style="transition-delay:0.1s">
-      <span class="stat-num">7 hrs</span>
-      <p>the average person spends nearly seven hours a day on a screen</p>
-    </div>
-    <div class="stat-rule"></div>
-    <div class="stat-item reveal" style="transition-delay:0.2s">
-      <span class="stat-num">$0</span>
-      <p>to get started. Free tier, no card, ready in minutes</p>
-    </div>
+<section class="band" id="how-it-works" style="border-top:0">
+  <div class="wrap split">
+    <h2>Set up from the numbers on your prescription</h2>
+    <ol class="setup">
+      <li><div><h3>Enter your prescription</h3><p>Type in the SPH, CYL, AXIS and ADD values your optician gave you. There is no hardware to attach.</p></div></li>
+      <li><div><h3>DOA adjusts the display</h3><p>Think of noise-cancelling headphones, but for your screen. DOA works out how the picture needs to change so that it looks clearer to you when you see it without glasses.</p></div></li>
+      <li><div><h3>Take your glasses off</h3><p>Read, browse, work and watch as usual. Toggle DOA off now and then to compare. The difference is clearest when you go back and forth.</p></div></li>
+    </ol>
   </div>
-  <p class="stat-source">Myopia projection: <a href="https://www.aaojournal.org/article/s0161-6420(16)00025-7/fulltext" target="_blank" rel="noopener">Holden et al., <em>Ophthalmology</em> 2016</a> · Screen time: DataReportal 2024</p>
-</div>
+</section>
 
-<div id="how-it-works">
-  <div class="section">
-    <div class="ghost-chart" aria-hidden="true">
-      <span>E</span>
-      <span>F P</span>
-      <span>T O Z</span>
-      <span>L P E D</span>
-    </div>
-    <span class="kicker">How it works</span>
-    <h2 class="reveal">Three steps, then you're set up.</h2>
-    <p class="section-sub">No hardware changes. Just install, enter your glasses prescription, and your screen adjusts to suit you.</p>
-    <div class="steps-grid">
-      <div class="step-card reveal">
-        <span class="step-num">STEP 1</span>
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#file-text"/></svg></div>
-        <h3>Enter Your Prescription</h3>
-        <p>Type in the numbers from your glasses prescription, the same ones your optician gave you. DOA works with SPH, CYL, AXIS, and ADD values.</p>
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Who it&rsquo;s for</h2>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="smear" color-interpolation-filters="sRGB" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="2 0.5"/></filter></svg>
+    <table class="kinds">
+      <thead><tr><th scope="col">Without glasses, roughly</th><th scope="col">What&rsquo;s happening</th><th scope="col">You enter</th></tr></thead>
+      <tbody>
+        <tr><td><p class="sample s-near">The call starts at 3:30</p></td><td><h3>Near-sighted</h3><p>Anything beyond a certain distance goes soft, and for many people that includes the screen.</p></td><td>SPH, minus</td></tr>
+        <tr><td><p class="sample s-far">The call starts at 3:30</p></td><td><h3>Far-sighted</h3><p>Things close up are harder to read. DOA makes small text and fine detail easier to see.</p></td><td>SPH, plus</td></tr>
+        <tr><td><p class="sample s-ast">The call starts at 3:30</p></td><td><h3>Astigmatism</h3><p>Everything smears in one direction, so the adjustment has to have a direction too.</p></td><td>CYL and AXIS</td></tr>
+        <tr><td><p class="sample s-read">The call starts at 3:30, in room 214</p></td><td><h3>Reading glasses</h3><p>Small print blurs at reading distance. DOA makes reading on screen more comfortable.</p></td><td>ADD</td></tr>
+        <tr><td><p class="sample s-dbl">The call starts at 3:30</p></td><td><h3>Binocular imbalance</h3><p>When both eyes don&rsquo;t align on the same point, the image can double. DOA shifts the display to compensate.</p></td><td>Prism</td></tr>
+      </tbody>
+    </table>
+    <div class="after-kinds">
+      <div>
+        <h3>Check right now</h3>
+        <p>Take your glasses off and stay where you&rsquo;re sitting. If this sentence has gone soft, that blur is what DOA works on. If you can still read it clearly, DOA won&rsquo;t have much to add.</p>
       </div>
-      <div class="step-card reveal" style="transition-delay:0.1s">
-        <span class="step-num">STEP 2</span>
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#zap"/></svg></div>
-        <h3>DOA Adjusts Your Screen</h3>
-        <p>Think of it like noise-cancelling headphones, but for your screen. DOA works out how your display needs to look so that when you see it without glasses, it still looks sharp to you.</p>
-      </div>
-      <div class="step-card reveal" style="transition-delay:0.2s">
-        <span class="step-num">STEP 3</span>
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#glasses"/></svg></div>
-        <h3>Remove Your Glasses &amp; Look</h3>
-        <p>Take your glasses off and look at your screen. Read, browse, work, and watch, then toggle DOA off to compare. The difference is clearest when you go back and forth.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- WHAT TO EXPECT -->
-<div class="expect-section" id="what-to-expect">
-  <div class="section">
-    <span class="kicker">Read this first</span>
-    <h2 class="reveal">It's subtle, <em>and that's the point.</em></h2>
-
-    <div class="expect-callout reveal">
-      <p><strong>Glasses off.</strong> Use DOA without your glasses, at the distance you calibrated for (around 50cm). With them on it looks over-sharpened, so don't assume it's broken. If the effect feels subtle, that's correct: it's a fine adjustment your eye processes without noticing. Toggle it off and on while reading small text and the difference shows up in the comparison. <strong>It only fixes blur you actually have.</strong> If your screen already looks sharp at that distance, there's little to correct and you'll barely notice it. The blurrier it looks now, the more DOA does. <a href="/laptop-without-glasses" style="color:var(--accent2);font-weight:600;text-decoration:none;white-space:nowrap;">See where your prescription lands →</a></p>
-      <p><strong>The sweet spot.</strong> For near-sighted users, DOA helps most between roughly −2.00 and −4.50 at a normal desk distance of around 50cm. Milder than that and your screen usually isn't blurry enough to need help. Stronger than that and screen resolution starts to limit how much can be corrected. A useful trick at the strong end: <strong>sitting a little closer shifts the whole range in your favour</strong>, so a prescription that's out of reach at arm's length can come back into range up close. Lower-resolution displays reduce precision for everyone.</p>
-      <p><strong>Lights on, screen bright.</strong> Your pupil is an aperture: wide open in a dark room, stopped down in bright light. Since blur shrinks roughly in step with your pupil, a bright screen in a lit room (light mode rather than dark) genuinely improves what DOA can do for you, and testing at night in dark mode is the worst case. <a href="/screen-blurry-without-glasses" style="color:var(--accent2);font-weight:600;text-decoration:none;white-space:nowrap;">Why lighting matters →</a></p>
-
-      <p><strong>Give it a few days.</strong> The first session can feel slightly odd: a little contrasty, edges not quite where you expect. That's not it failing; it's your visual system meeting an unfamiliar image for the first time. The brain re-tunes to a consistent new input over hours and days, and reading gets measurably easier as it settles. Most people find day three feels noticeably cleaner than day one. <a href="/about#science" style="color:var(--accent2);font-weight:600;text-decoration:none;">Why this happens →</a></p>
-      <p><strong>Screen recordings.</strong> DOA applies correction at the display level, so it only affects what your own eyes see on your monitor. Screen recording software, OBS, Zoom, Teams, and any other screen share tool capture the raw output before DOA touches it. What the other person sees is always the uncorrected image. That's by design, not a bug. (Free users: the DOA logo in the bottom left is a standard window overlay and will still be visible in recordings.)</p>
-    </div>
-
-    <div class="expect-footer reveal">
-      <p>Still have questions about how DOA behaves with your specific prescription or setup?</p>
-      <a href="/faq" class="expect-faq-link">Browse the full FAQ →</a>
-    </div>
-  </div>
-</div>
-
-<section id="features">
-  <div class="section">
-    <span class="kicker">Features</span>
-    <h2 class="reveal">One tool, <em>every app</em> on your screen.</h2>
-    <p class="section-sub">Works with your glasses prescription. Real-time, always on, up to 60fps, with no exceptions for which app is open.</p>
-    <div class="features-grid">
-      <div class="feature-card reveal">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#target"/></svg></div>
-        <h3>Works With Your Prescription</h3>
-        <p>Enter the SPH, CYL, AXIS, and ADD values from your glasses and DOA adjusts your screen display to match. Works with most common prescriptions.</p>
-        <div class="feature-chips">
-          <span class="chip">Near-sighted</span><span class="chip">Far-sighted</span><span class="chip">Astigmatism</span><span class="chip">Reading glasses</span>
-        </div>
-      </div>
-      <div class="feature-card reveal" style="transition-delay:0.1s">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#zap"/></svg></div>
-        <h3>60fps, Near-Zero Lag</h3>
-        <p>Runs in real time, with a slight delay of about 30–50ms that's imperceptible during reading, typing, and browsing. Ideal for everyday use.</p>
-        <div class="feature-chips">
-          <span class="chip">Real-time</span><span class="chip">60fps locked</span><span class="chip">Always on</span>
-        </div>
-      </div>
-      <div class="feature-card reveal" style="transition-delay:0.05s">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#palette"/></svg></div>
-        <h3>Color Filters</h3>
-        <p>Color adjustment modes for Protanopia, Deuteranopia, and Tritanopia, for people who have difficulty distinguishing certain colors. Works on its own, no prescription needed.</p>
-      </div>
-      <div class="feature-card reveal" style="transition-delay:0.15s">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#monitor"/></svg></div>
-        <h3>Multi-Monitor Support</h3>
-        <p>Apply different display settings per monitor, useful when screens sit at different viewing distances. Premium feature.</p>
-      </div>
-      <div class="feature-card wide reveal">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#lock"/></svg></div>
-        <h3>Privacy-First Design</h3>
-        <p>DOA never captures Windows system UI, Start menu, login screens, or UAC prompts. Your sensitive information stays protected by design, not just by policy. Everything is processed locally on your device and never transmitted.</p>
-        <div class="privacy-bar">
-          <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#shield"/></svg></div>
-          <div>
-            <h4>What DOA never sees</h4>
-            <p>Some Windows elements are protected by the OS and will not appear in DOA's display layer, keeping your data private.</p>
-            <div class="privacy-list">
-              <span class="privacy-tag">Login screens &amp; passwords</span>
-              <span class="privacy-tag">Banking &amp; payment windows</span>
-              <span class="privacy-tag">UAC prompts</span>
-              <span class="privacy-tag">System notifications</span>
-            </div>
-          </div>
-        </div>
+      <div>
+        <h3>No prescription to hand?</h3>
+        <p>A rough estimate, or trial and error with the sliders, gives the display something to work with. Setup without a prescription is <a href="/roadmap">on the roadmap</a>.</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="vt-section">
-  <div class="section">
-    <span class="kicker">Who it's for</span>
-    <h2 class="reveal">Most prescriptions are covered. <em>Yours probably is.</em></h2>
-
-    <div class="self-test reveal">
-      <span class="self-test-label">10-second check, right now</span>
-      <p>Take your glasses off and stay where you're sitting. If this sentence has gone soft or blurry, that blur is exactly what DOA corrects. If you can still read it clearly, your eyes already handle this distance on their own, and DOA won't have much to add.</p>
+<section class="band expect" id="what-to-expect">
+  <div class="wrap split">
+    <div>
+      <h2>What to expect</h2>
+      <p class="aside-link">Something not covered here? <a href="/faq">Read the full FAQ</a>.</p>
     </div>
-
-    <div class="vt-list">
-
-      <!-- Near-sighted: eye-chart with progressive blur -->
-      <div class="vt-row reveal">
-        <div class="vt-visual-wrap">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" class="vt-visual" aria-hidden="true">
-            <defs>
-              <filter id="vt-nb2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter>
-              <filter id="vt-nb3" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="3.5"/></filter>
-              <filter id="vt-nb4" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="6"/></filter>
-              <filter id="vt-nb5" x="-80%" y="-200%" width="260%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
-            </defs>
-            <rect width="300" height="200" fill="#0d0c0a" rx="14"/>
-            <text x="150" y="46" text-anchor="middle" font-size="36" font-weight="700" fill="#e5e4df" font-family="monospace">E</text>
-            <g filter="url(#vt-nb2)"><text x="150" y="78" text-anchor="middle" font-size="24" font-weight="600" fill="#dddbd5" font-family="monospace" letter-spacing="8">F P</text></g>
-            <g filter="url(#vt-nb3)"><text x="150" y="106" text-anchor="middle" font-size="16" font-weight="500" fill="#c8c6c0" font-family="monospace" letter-spacing="5">T O Z L</text></g>
-            <g filter="url(#vt-nb4)"><text x="150" y="128" text-anchor="middle" font-size="11" font-weight="500" fill="#a8a6a0" font-family="monospace" letter-spacing="3">L E P D F C</text></g>
-            <g filter="url(#vt-nb5)"><text x="150" y="146" text-anchor="middle" font-size="8" font-weight="400" fill="#888680" font-family="monospace" letter-spacing="2">D E F P O T E C Z L</text></g>
-            <line x1="40" y1="158" x2="260" y2="158" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <text x="150" y="176" text-anchor="middle" font-size="8.5" fill="#5a5955" font-family="sans-serif">Distant content blurs. Letters lose definition at a distance</text>
-          </svg>
-        </div>
-        <div class="vt-text">
-          <h4>Near-sighted</h4>
-          <p>Things far away look blurry. DOA adjusts your screen so text and images look sharp even without your glasses on.</p>
-        </div>
-      </div>
-
-      <!-- Far-sighted: blurry desktop UI -->
-      <div class="vt-row reverse reveal">
-        <div class="vt-visual-wrap">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" class="vt-visual" aria-hidden="true">
-            <defs>
-              <filter id="vt-fh" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.8"/></filter>
-            </defs>
-            <rect width="300" height="200" fill="#0d0c0a" rx="14"/>
-            <rect x="20" y="15" width="260" height="162" fill="#161514" rx="10" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-            <rect x="20" y="15" width="260" height="24" fill="#1e1d1b" rx="10"/>
-            <rect x="20" y="27" width="260" height="12" fill="#1e1d1b"/>
-            <circle cx="36" cy="27" r="5" fill="#ff5f57" opacity="0.6"/>
-            <circle cx="50" cy="27" r="5" fill="#febc2e" opacity="0.6"/>
-            <circle cx="64" cy="27" r="5" fill="#28c840" opacity="0.6"/>
-            <g filter="url(#vt-fh)">
-              <text x="38" y="58" font-size="13" font-weight="700" fill="#e5e4df" font-family="sans-serif">Calibration Settings</text>
-              <rect x="38" y="67" width="190" height="4" rx="2" fill="#4a4947"/>
-              <rect x="38" y="76" width="155" height="4" rx="2" fill="#4a4947"/>
-              <rect x="38" y="90" width="220" height="4" rx="2" fill="#3a3937"/>
-              <rect x="38" y="99" width="175" height="4" rx="2" fill="#3a3937"/>
-              <rect x="38" y="108" width="195" height="4" rx="2" fill="#3a3937"/>
-              <rect x="38" y="122" width="72" height="20" rx="5" fill="rgba(138,43,226,0.55)"/>
-              <text x="74" y="135" text-anchor="middle" font-size="9" fill="#ddd" font-family="sans-serif">Apply</text>
-              <rect x="118" y="122" width="72" height="20" rx="5" fill="rgba(255,255,255,0.07)"/>
-              <text x="154" y="135" text-anchor="middle" font-size="9" fill="#888" font-family="sans-serif">Cancel</text>
-            </g>
-            <text x="150" y="190" text-anchor="middle" font-size="8.5" fill="#5a5955" font-family="sans-serif">Close-up content blurs. Screens at reading distance strain the eyes</text>
-          </svg>
-        </div>
-        <div class="vt-text">
-          <h4>Far-sighted</h4>
-          <p>Things close up are harder to read. DOA makes small text and fine detail on your screen easier to see up close.</p>
-        </div>
-      </div>
-
-      <!-- Astigmatism: asymmetric starburst halo -->
-      <div class="vt-row reveal">
-        <div class="vt-visual-wrap">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" class="vt-visual" aria-hidden="true">
-            <defs>
-              <filter id="vt-astig" x="-100%" y="-40%" width="300%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="24 3"/></filter>
-              <filter id="vt-astig-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="10"/></filter>
-              <radialGradient id="vt-astig-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#d4b0ff" stop-opacity="0.95"/>
-                <stop offset="40%" stop-color="#8a2be2" stop-opacity="0.5"/>
-                <stop offset="100%" stop-color="#8a2be2" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="300" height="200" fill="#060504" rx="14"/>
-            <circle cx="150" cy="96" r="40" fill="url(#vt-astig-glow)" filter="url(#vt-astig)"/>
-            <circle cx="150" cy="96" r="22" fill="#b066ff" opacity="0.2" filter="url(#vt-astig-soft)"/>
-            <circle cx="150" cy="96" r="5" fill="#ffffff" opacity="0.9"/>
-            <circle cx="150" cy="96" r="2" fill="#ffffff"/>
-            <text x="150" y="178" text-anchor="middle" font-size="8.5" fill="#5a5955" font-family="sans-serif">Light sources streak and smear, especially at night on screens</text>
-          </svg>
-        </div>
-        <div class="vt-text">
-          <h4>Astigmatism</h4>
-          <p>Everything looks a bit stretched or smeared in one direction. DOA adjusts for that based on your CYL and AXIS values.</p>
-        </div>
-      </div>
-
-      <!-- Reading glasses: fine print blurry (document context) -->
-      <div class="vt-row reverse reveal">
-        <div class="vt-visual-wrap">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" class="vt-visual" aria-hidden="true">
-            <defs>
-              <filter id="vt-pres" x="-8%" y="-20%" width="116%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
-            </defs>
-            <rect width="300" height="200" fill="#0d0c0a" rx="14"/>
-            <rect x="30" y="18" width="240" height="158" fill="#151413" rx="8" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-            <rect x="52" y="34" width="110" height="8" rx="3" fill="#353331"/>
-            <g filter="url(#vt-pres)">
-              <rect x="52" y="54" width="196" height="3.5" rx="1.5" fill="#555351"/>
-              <rect x="52" y="62" width="185" height="3.5" rx="1.5" fill="#555351"/>
-              <rect x="52" y="70" width="196" height="3.5" rx="1.5" fill="#555351"/>
-              <rect x="52" y="78" width="165" height="3.5" rx="1.5" fill="#555351"/>
-              <rect x="52" y="90" width="196" height="3.5" rx="1.5" fill="#474543"/>
-              <rect x="52" y="98" width="180" height="3.5" rx="1.5" fill="#474543"/>
-              <rect x="52" y="106" width="196" height="3.5" rx="1.5" fill="#474543"/>
-              <rect x="52" y="114" width="170" height="3.5" rx="1.5" fill="#474543"/>
-              <rect x="52" y="126" width="196" height="3.5" rx="1.5" fill="#3d3b39"/>
-              <rect x="52" y="134" width="155" height="3.5" rx="1.5" fill="#3d3b39"/>
-              <rect x="52" y="142" width="196" height="3.5" rx="1.5" fill="#3d3b39"/>
-              <rect x="52" y="150" width="175" height="3.5" rx="1.5" fill="#3d3b39"/>
-            </g>
-            <text x="150" y="190" text-anchor="middle" font-size="8.5" fill="#5a5955" font-family="sans-serif">Fine print blurs up close. Reading on a screen strains focus</text>
-          </svg>
-        </div>
-        <div class="vt-text">
-          <h4>Reading glasses</h4>
-          <p>If you use reading glasses for screens and books, DOA can adjust your display so reading is more comfortable up close.</p>
-        </div>
-      </div>
-
-      <!-- Binocular imbalance: double-vision ghost offset -->
-      <div class="vt-row reveal">
-        <div class="vt-visual-wrap">
-          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" class="vt-visual" aria-hidden="true">
-            <rect width="300" height="200" fill="#0d0c0a" rx="14"/>
-            <!-- Ghost duplicate: offset and faded -->
-            <g opacity="0.28" transform="translate(14,10)">
-              <rect x="75" y="65" width="150" height="70" rx="8" fill="none" stroke="#b066ff" stroke-width="1.5"/>
-              <line x1="150" y1="55" x2="150" y2="145" stroke="#b066ff" stroke-width="1"/>
-              <line x1="65" y1="100" x2="235" y2="100" stroke="#b066ff" stroke-width="1"/>
-              <circle cx="150" cy="100" r="26" fill="none" stroke="#b066ff" stroke-width="1"/>
-              <circle cx="150" cy="100" r="3" fill="#b066ff"/>
-            </g>
-            <!-- Primary image -->
-            <rect x="75" y="65" width="150" height="70" rx="8" fill="none" stroke="#e5e4df" stroke-width="1.5"/>
-            <line x1="150" y1="55" x2="150" y2="145" stroke="#e5e4df" stroke-width="1" opacity="0.6"/>
-            <line x1="65" y1="100" x2="235" y2="100" stroke="#e5e4df" stroke-width="1" opacity="0.6"/>
-            <circle cx="150" cy="100" r="26" fill="none" stroke="#e5e4df" stroke-width="1" opacity="0.8"/>
-            <circle cx="150" cy="100" r="3" fill="#e5e4df"/>
-            <text x="150" y="178" text-anchor="middle" font-size="8.5" fill="#5a5955" font-family="sans-serif">Images ghost and double. Eyes struggle to converge on one point</text>
-          </svg>
-        </div>
-        <div class="vt-text">
-          <h4>Binocular imbalance</h4>
-          <p>When both eyes don't naturally align, screens can cause double vision or persistent strain. DOA's prism correction adjusts for this so both eyes land on the same image.</p>
-        </div>
-      </div>
-
-      <div class="afford-note reveal">
-        <p>Can't afford glasses right now? DOA can still help. A rough estimate of your difficulty, or even just trial-and-error with the sliders, gives the display something to work with. <a href="/roadmap">Prescription-free auto-detection is on the roadmap →</a></p>
-      </div>
-    </div>
+    <dl class="terms">
+      <div><dt>The effect is subtle</dt><dd>Use DOA without your glasses, at the distance you calibrated for, around 50 cm. With glasses on it looks over-sharpened. It only works on blur you actually have, so the blurrier your screen looks now, the more it does. <a href="/laptop-without-glasses">See where your prescription lands</a>.</dd></div>
+      <div><dt>It works best from about &minus;2.00 to &minus;4.50</dt><dd>That is for near-sighted users at a normal desk distance. Milder than that and your screen usually isn&rsquo;t blurry enough to need help. Stronger, and screen resolution starts to limit the result. Sitting a little closer brings stronger prescriptions back into range.</dd></div>
+      <div><dt>Bright rooms help</dt><dd>Your pupil opens wide in the dark, and blur grows with it. A bright screen in a lit room gives DOA the best conditions. Dark mode at night is the hardest case. <a href="/screen-blurry-without-glasses">Why lighting matters</a>.</dd></div>
+      <div><dt>Give it a few days</dt><dd>The first session can feel a little contrasty. Your visual system adjusts to a consistent new image over hours and days, and most people find day three noticeably cleaner than day one. <a href="/about#science">Why this happens</a>.</dd></div>
+      <div><dt>Every app, up to 60 frames per second</dt><dd>There is a delay of about 30 to 50 ms, which you won&rsquo;t notice while reading, typing or browsing.</dd></div>
+      <div><dt>Nothing leaves your computer</dt><dd>Your screen is processed on your own device and never transmitted. Windows keeps login screens, UAC prompts and some banking windows out of DOA&rsquo;s reach entirely.</dd></div>
+      <div><dt>Screen shares look normal</dt><dd>Zoom, Teams, OBS and other recorders capture the picture before DOA changes it. On the free plan, the small DOA logo in the corner will still show.</dd></div>
+    </dl>
   </div>
-</div>
+</section>
 
-<section>
-  <div class="section">
-    <span class="kicker">Color filters</span>
-    <h2 class="reveal">No prescription? <em>It still helps.</em></h2>
-    <p class="section-sub">The other half of DOA. Color adjustment modes apply across every app at once. No setup, no calibration, no prescription needed. Just turn it on.</p>
-    <p style="margin-top:18px;"><a href="/color-blindness" class="btn btn-ghost">Try the live color simulator →</a></p>
-    <div class="filters-list">
-
-      <!-- Protanopia: plate left, text right -->
-      <div class="filter-row reveal">
-        <div class="filter-plate-wrap">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="filter-plate-lg" aria-hidden="true">
+<section class="band">
+  <div class="wrap">
+    <div class="split">
+      <h2>Color filters, with or without a prescription</h2>
+      <p style="max-width:34em">DOA also has color adjustment modes that apply across every app at once, with no calibration. You can <a href="/color-blindness">try them in the live simulator</a> before downloading anything.</p>
+    </div>
+    <div class="plates">
+      <div>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="filter-plate-lg" aria-hidden="true">
             <defs><clipPath id="cp-protan"><circle cx="60" cy="60" r="56"/></clipPath></defs>
             <circle cx="60" cy="60" r="56" fill="#f5e2e2"/>
             <g clip-path="url(#cp-protan)">
@@ -764,17 +378,11 @@
             </g>
             <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(0,0,0,0.07)" stroke-width="1.5"/>
           </svg>
-        </div>
-        <div class="filter-text">
-          <h4>Protanopia</h4>
-          <p>Difficulty seeing red. Reds appear much darker than they are, sometimes almost black, making them hard to distinguish from dark greens and browns. DOA amplifies the red channel on screen so those tones register clearly.</p>
-        </div>
+        <h3>Protanopia</h3>
+        <p>Reds look much darker than they are and get lost among dark greens and browns. DOA lifts the red channel so they register.</p>
       </div>
-
-      <!-- Deuteranopia: text left, plate right -->
-      <div class="filter-row reverse reveal">
-        <div class="filter-plate-wrap">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="filter-plate-lg" aria-hidden="true">
+      <div>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="filter-plate-lg" aria-hidden="true">
             <defs><clipPath id="cp-deutan"><circle cx="60" cy="60" r="56"/></clipPath></defs>
             <circle cx="60" cy="60" r="56" fill="#e6e8d8"/>
             <g clip-path="url(#cp-deutan)">
@@ -793,17 +401,11 @@
             </g>
             <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(0,0,0,0.07)" stroke-width="1.5"/>
           </svg>
-        </div>
-        <div class="filter-text">
-          <h4>Deuteranopia</h4>
-          <p>The most common type. Greens shift toward brown and orange, making them nearly indistinguishable from reds, while blues stay unaffected. Red-green difficulty of some kind affects roughly 1 in 12 men. DOA rebalances the green channel so those tones separate cleanly on screen.</p>
-        </div>
+        <h3>Deuteranopia</h3>
+        <p>The most common type. Greens drift toward brown and orange until they match reds. DOA rebalances the green channel to separate them.</p>
       </div>
-
-      <!-- Tritanopia: plate left, text right -->
-      <div class="filter-row reveal">
-        <div class="filter-plate-wrap">
-          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="filter-plate-lg" aria-hidden="true">
+      <div>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="filter-plate-lg" aria-hidden="true">
             <defs><clipPath id="cp-tritan"><circle cx="60" cy="60" r="56"/></clipPath></defs>
             <circle cx="60" cy="60" r="56" fill="#e2ecf8"/>
             <g clip-path="url(#cp-tritan)">
@@ -822,136 +424,89 @@
             </g>
             <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(0,0,0,0.07)" stroke-width="1.5"/>
           </svg>
-        </div>
-        <div class="filter-text">
-          <h4>Tritanopia</h4>
-          <p>The rarest type, and a different axis from the other two: reds and greens stay readable, but blues drift toward green and yellows can appear pink or wash out entirely. DOA remaps the blue-yellow channel so those colors become visually distinct on your screen.</p>
-        </div>
+        <h3>Tritanopia</h3>
+        <p>The rarest type. Blues drift toward green, and yellows turn pink or wash out. DOA remaps the blue-yellow channel.</p>
       </div>
-
     </div>
   </div>
 </section>
 
-<div class="vt-section" id="pricing">
-  <div class="section">
-    <span class="kicker">Pricing</span>
-    <h2 class="reveal">Start free. Upgrade when you're ready.</h2>
-    <p class="section-sub">No credit card required to get started.</p>
-    <div class="pricing-grid">
-      <div class="pricing-card reveal">
-        <div class="pricing-name">Free</div>
-        <div class="pricing-price">$0</div>
-        <div class="pricing-period">Forever free, no card needed</div>
-        <div class="pricing-divider"></div>
-        <ul class="pricing-features">
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>3 hours of use per day</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>1 saved prescription</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Single monitor</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Color filters included</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Small watermark in corner</li>
-        </ul>
-        <a href="/download" class="btn btn-ghost btn-pricing">Get started free</a>
-      </div>
-      <div class="pricing-card featured reveal" style="transition-delay:0.1s">
-        <div class="pricing-name">Premium</div>
-        <div class="pricing-price">$4.99</div>
-        <div class="pricing-period">per month, cancel anytime</div>
-        <div class="pricing-yearly">or $39.99/year (save 33%)</div>
-        <div class="pricing-divider"></div>
-        <ul class="pricing-features">
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Unlimited daily usage</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Unlimited saved prescriptions</li>
-          <li style="color:var(--ink3);"><svg class="icon icon-sm" style="color:var(--ink3)"><use href="assets/icons/icons.svg#check"/></svg>Multi-monitor support <span style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);border:1px solid var(--border2);padding:2px 7px;border-radius:100px;margin-left:4px;">Soon</span></li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Full color filters suite</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>No watermark</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Priority support</li>
-        </ul>
-        <a href="/download" class="btn btn-primary btn-pricing">Get Premium</a>
-        <p class="pricing-handled">Payments handled by Creem · Subscribe in-app</p>
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="split">
+      <h2>Pricing</h2>
+      <div>
+        <table class="plans">
+          <thead><tr><td></td>
+            <th scope="col"><b>Free</b><span>$0</span>No card needed</th>
+            <th scope="col"><b>Premium</b><span>$4.99</span>a month, or $39.99 a year</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Daily use</th><td>3 hours</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Saved prescriptions</th><td>1</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Color filters</th><td>Included</td><td>Full suite</td></tr>
+            <tr><th scope="row">Watermark</th><td>Small, in the corner</td><td>None</td></tr>
+            <tr><th scope="row">Monitors</th><td>One</td><td>One, several coming soon</td></tr>
+            <tr><th scope="row">Support</th><td>Standard</td><td>Priority</td></tr>
+          </tbody>
+          <tfoot><tr><td></td><td><a href="/download" class="btn btn-ghost">Start free</a></td><td><a href="/download" class="btn btn-primary">Get Premium</a></td></tr></tfoot>
+        </table>
+        <p class="plan-note">Subscribe inside the app and cancel anytime. Payments are handled by Creem.</p>
       </div>
     </div>
-  </div>
-</div>
-
-<div class="gradient-divider" style="background: linear-gradient(to bottom, var(--bg2), #1e0b44);"></div>
-<!-- FREE PREMIUM -->
-<div class="freepremium-section" id="free-premium">
-  <div class="section">
-    <span class="kicker">Free Premium</span>
-    <h2 class="reveal">7 days of Premium, <em>free.</em></h2>
-    <p class="section-sub">Share quick feedback inside the app and Premium unlocks on its own. No card, no code, and you can earn it again every 30 days. Here's the whole flow.</p>
-
-    <div class="steps-flow">
-      <div class="flow-step reveal">
-        <span class="flow-step-num">Step 01</span>
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#download"/></svg></div>
-        <h4>Download &amp; sign in</h4>
-        <p>Download DOA for Windows and create a free account. Takes about a minute.</p>
-      </div>
-      <div class="flow-step reveal" style="transition-delay:0.08s">
-        <span class="flow-step-num">Step 02</span>
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#file-text"/></svg></div>
-        <h4>Set up your prescription</h4>
-        <p>Enter the values from your glasses: SPH, CYL, AXIS, or ADD. DOA builds your display profile from these.</p>
-      </div>
-      <div class="flow-step reveal" style="transition-delay:0.16s">
-        <span class="flow-step-num">Step 03</span>
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#eye"/></svg></div>
-        <h4>Use DOA for at least 60 seconds</h4>
-        <p>Turn on the display adjustment and use your screen normally for at least one minute. Browse, read, work, whatever you'd normally do.</p>
-      </div>
-      <div class="flow-step reveal" style="transition-delay:0.24s">
-        <span class="flow-step-num">Step 04</span>
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#message-circle"/></svg></div>
-        <h4>Turn it off, and a prompt appears</h4>
-        <p>When you turn off the adjustment, a short popup appears automatically. Answer a few quick questions about how the display felt.</p>
+    <div class="split earn" id="free-premium">
+      <h2>Seven days of Premium in return for feedback</h2>
+      <div>
+        <ol>
+          <li>Download DOA and create a free account.</li>
+          <li>Enter the values from your glasses.</li>
+          <li>Turn DOA on and use your screen normally for at least 60 seconds.</li>
+          <li>Turn it off and answer the short questions that pop up.</li>
+        </ol>
+        <p>Premium is added to your account as soon as you submit, with no card or code. You can do this once every 30 days.</p>
       </div>
     </div>
-
-    <div class="flow-reward reveal">
-      <div class="flow-reward-left">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#gift"/></svg></div>
-        <div class="flow-reward-text">
-          <h4>Unlocked the moment you submit</h4>
-          <p>The moment you submit your feedback, <strong>7 days of Premium are added to your account automatically.</strong> No coupon, no waiting, no card needed. You can earn this once every 30 days.</p>
-        </div>
-      </div>
-      <a href="/download" class="btn btn-primary btn-big">Download DOA</a>
-    </div>
-  </div>
-</div>
-<div class="gradient-divider" style="background: linear-gradient(to bottom, #1e0b44, var(--bg));"></div>
-
-<section id="faq">
-  <div class="section">
-    <span class="kicker">FAQ</span>
-    <h2 class="reveal">Common questions, <em>straight answers.</em></h2>
-    <div class="faq-list">
-      <div class="faq-item reveal">
-        <button class="faq-q">Will it work with my prescription? <svg class="icon icon-sm arrow"><use href="assets/icons/icons.svg#arrow-right" transform="rotate(90 12 12)"/></svg></button>
-        <div class="faq-a">DOA works with most standard glasses prescriptions including near-sightedness, far-sightedness, astigmatism, and reading glasses. For near-sighted users the sweet spot is roughly −2.00 to −4.50 at a normal desk distance, and sitting a little closer extends the range for stronger prescriptions. One honest caveat: if you can already read your screen clearly without your glasses at your normal sitting distance, there's no blur to correct and you won't feel much. DOA is for people whose screen is genuinely blurry without correction. The free tier lets you try it with no commitment.</div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">Does this actually replace my glasses? <svg class="icon icon-sm arrow"><use href="assets/icons/icons.svg#arrow-right" transform="rotate(90 12 12)"/></svg></button>
-        <div class="faq-a">No. DOA adjusts your screen display, not your eyesight. It's designed for screen use only. You'd still need glasses for everything else: driving, reading printed text, and anything away from your screen.</div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">Is DOA a medical device? <svg class="icon icon-sm arrow"><use href="assets/icons/icons.svg#arrow-right" transform="rotate(90 12 12)"/></svg></button>
-        <div class="faq-a">No. DOA is a display accessibility tool. It adjusts how your screen looks. It is not a medical device, is not regulated as one, and does not treat, diagnose, or replace any professional eye care. If you have concerns about your eyesight, please see a qualified eye care professional.</div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">Does DOA work with all devices? <svg class="icon icon-sm arrow"><use href="assets/icons/icons.svg#arrow-right" transform="rotate(90 12 12)"/></svg></button>
-        <div class="faq-a">Currently Windows 10 and 11 only. macOS and Linux support are planned for the future.</div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">Does DOA make my vision better? <svg class="icon icon-sm arrow"><use href="assets/icons/icons.svg#arrow-right" transform="rotate(90 12 12)"/></svg></button>
-        <div class="faq-a">No. DOA only adjusts your screen. It has no effect on your actual eyesight. It's a tool for making your screen easier to use when you don't have your glasses on. It cannot improve, treat, or change your vision in any way.</div>
-      </div>
-    </div>
-    <br><a href="/faq" class="btn btn-primary">More FAQs</a>
   </div>
 </section>
+
+<section class="band" id="faq">
+  <div class="wrap split">
+    <div>
+      <h2>Common questions</h2>
+      <p class="aside-link"><a href="/faq">All questions</a></p>
+    </div>
+    <div class="qs">
+        <details>
+          <summary>Will it work with my prescription?</summary>
+          <p>DOA works with most standard glasses prescriptions including near-sightedness, far-sightedness, astigmatism, and reading glasses. For near-sighted users the sweet spot is roughly −2.00 to −4.50 at a normal desk distance, and sitting a little closer extends the range for stronger prescriptions. One honest caveat: if you can already read your screen clearly without your glasses at your normal sitting distance, there's no blur to correct and you won't feel much. DOA is for people whose screen is genuinely blurry without correction. The free tier lets you try it with no commitment.</p>
+        </details>
+        <details>
+          <summary>Does this actually replace my glasses?</summary>
+          <p>No. DOA adjusts your screen display, not your eyesight. It's designed for screen use only. You'd still need glasses for everything else: driving, reading printed text, and anything away from your screen.</p>
+        </details>
+        <details>
+          <summary>Is DOA a medical device?</summary>
+          <p>No. DOA is a display accessibility tool. It adjusts how your screen looks. It is not a medical device, is not regulated as one, and does not treat, diagnose, or replace any professional eye care. If you have concerns about your eyesight, please see a qualified eye care professional.</p>
+        </details>
+        <details>
+          <summary>Does DOA work with all devices?</summary>
+          <p>Currently Windows 10 and 11 only. macOS and Linux support are planned for the future.</p>
+        </details>
+        <details>
+          <summary>Does DOA make my vision better?</summary>
+          <p>No. DOA only adjusts your screen. It has no effect on your actual eyesight. It's a tool for making your screen easier to use when you don't have your glasses on. It cannot improve, treat, or change your vision in any way.</p>
+        </details>
+    </div>
+  </div>
+</section>
+
+<section class="band maker">
+  <div class="wrap">
+    <blockquote>I wear glasses myself. DOA started as a tool I built for my own desk. I was tired of needing them just to glance at my own screen. Everything on this site is me trying to explain, honestly, what it can and can&rsquo;t do.</blockquote>
+    <footer><span>The developer of DOA</span><a href="/download" class="btn btn-big">Download for Windows</a></footer>
+  </div>
+</section>
+
+</main>
 
 <footer class="site-footer">
   <div class="footer-inner">
@@ -1000,78 +555,32 @@
 
 <script src="assets/js/main.js"></script>
 <script>
-  // FAQ accordion
-  document.querySelectorAll('.faq-item').forEach(item => {
-    item.querySelector('.faq-q').addEventListener('click', () => {
-      const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!wasOpen) item.classList.add('open');
-    });
-  });
-
-  // Blur compare slider
-  const wrap = document.getElementById('blurSlider');
-  const after = document.getElementById('blurAfter');
-  const handle = document.getElementById('blurHandle');
-  let dragging = false;
-  function setSlider(x) {
-    const rect = wrap.getBoundingClientRect();
-    let pct = (x - rect.left) / rect.width;
-    pct = Math.min(Math.max(pct, 0.05), 0.95);
-    after.style.right = (100 - pct * 100) + '%';
-    after.querySelector('.blur-text').style.width = rect.width + 'px';
-    handle.style.left = (pct * 100) + '%';
-  }
-  wrap.addEventListener('mousedown', e => { dragging = true; setSlider(e.clientX); });
-  wrap.addEventListener('touchstart', e => { dragging = true; setSlider(e.touches[0].clientX); }, { passive: true });
-  window.addEventListener('mousemove', e => { if (dragging) setSlider(e.clientX); });
-  window.addEventListener('touchmove', e => { if (dragging) setSlider(e.touches[0].clientX); }, { passive: true });
-  window.addEventListener('mouseup', () => dragging = false);
-  window.addEventListener('touchend', () => dragging = false);
-  window.addEventListener('load', () => { const t = after.querySelector('.blur-text'); if (t) t.style.width = wrap.getBoundingClientRect().width + 'px'; });
-
-  const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Mockup window: subtle 3D tilt following the cursor
-  if (!noMotion) {
-    const mockWrap = document.querySelector('.hero-mockup');
-    const mockWin = document.querySelector('.mockup-window');
-    if (mockWrap && mockWin) {
-      mockWrap.addEventListener('mousemove', e => {
-        const r = mockWrap.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        mockWin.style.transform = 'perspective(1200px) rotateX(' + (-y * 3).toFixed(2) + 'deg) rotateY(' + (x * 4).toFixed(2) + 'deg)';
-      });
-      mockWrap.addEventListener('mouseleave', () => {
-        mockWin.style.transform = 'perspective(1200px)';
-      });
+  // Focus demo. A near-sighted eye focuses out to 1/|SPH| metres; past that the
+  // leftover blur is |SPH| - 1/distance dioptres. On the screen the blur disc is
+  // pupil (3 mm) x dioptres x distance wide. A gaussian of a quarter of that
+  // width is a close visual match. 96 CSS px = 25.4 mm.
+  (function () {
+    const sph = document.getElementById('fSph'), dist = document.getElementById('fDist');
+    const text = document.getElementById('focusText'), verdict = document.getElementById('fVerdict');
+    const oSph = document.getElementById('oSph'), oDist = document.getElementById('oDist');
+    function update() {
+      const p = +sph.value, cm = +dist.value, left = p - 100 / cm;
+      oSph.textContent = p ? '\u2212' + p.toFixed(2) : '0.00';
+      oDist.textContent = cm + ' cm';
+      const blur = Math.max(0, left) * 3 * (cm / 100) * (96 / 25.4) / 4;
+      text.style.filter = blur > 0.05 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+      const far = p ? Math.round(100 / p) : 0;
+      let msg;
+      if (left < -0.25) msg = 'Your eyes already handle ' + cm + ' cm on their own. DOA won\u2019t have much to add at this distance.';
+      else if (left <= 0.25) msg = 'Right on the edge. Your eyes focus up to about ' + far + ' cm, so this depends on your posture.';
+      else if (left <= 2.5) msg = 'Your eyes focus up to about ' + far + ' cm, so a screen at ' + cm + ' cm is blurry. This is the range where DOA helps most.';
+      else msg = 'Your eyes focus up to about ' + far + ' cm. At ' + cm + ' cm, screen resolution limits what DOA can do. Try moving closer.';
+      if (verdict.textContent !== msg) verdict.textContent = msg;
     }
-  }
-
-  // Stat break: numbers count up when scrolled into view
-  const statNums = document.querySelectorAll('.stat-num');
-  if (statNums.length && !noMotion && 'IntersectionObserver' in window) {
-    const easeOut = p => 1 - Math.pow(1 - p, 3);
-    const runCount = el => {
-      const m = el.textContent.match(/^([^0-9]*)(\d+)(.*)$/);
-      if (!m) return;
-      const prefix = m[1], target = parseInt(m[2], 10), suffix = m[3];
-      if (!target) return;
-      const dur = 1300, start = performance.now();
-      (function frame(now) {
-        const p = Math.min((now - start) / dur, 1);
-        el.textContent = prefix + Math.round(easeOut(p) * target) + suffix;
-        if (p < 1) requestAnimationFrame(frame);
-      })(start);
-    };
-    const statObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { runCount(e.target); statObs.unobserve(e.target); }
-      });
-    }, { threshold: 0.6 });
-    statNums.forEach(el => statObs.observe(el));
-  }
+    sph.addEventListener('input', update);
+    dist.addEventListener('input', update);
+    update();
+  })();
 </script>
 </body>
 </html>

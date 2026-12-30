@@ -25,59 +25,35 @@
 <link rel="icon" type="image/png" href="assets/img/doaTransparent.png">
 <link rel="apple-touch-icon" href="assets/img/android-chrome-512x512.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://deviceopticalaid.com/contact" />
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <style>
-  body { min-height: 100vh; display: flex; flex-direction: column; }
-  main { flex: 1; padding: calc(var(--nav-h) + 56px) 40px 100px; max-width: 1000px; margin: 0 auto; width: 100%; }
-
-  .page-hero { animation: fadeUp 0.6s ease both 0.1s; }
-  .page-hero h1 { font-size: clamp(36px, 5vw, 60px); margin-bottom: 16px; }
-  .page-hero p { font-size: 17px; color: var(--ink2); max-width: 480px; line-height: 1.7; margin-bottom: 56px; }
-
-  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; align-items: start; }
-
-  /* info cards */
-  .info-stack { display: flex; flex-direction: column; gap: 14px; }
-  .info-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 24px 28px; transition: border-color 0.3s;
-  }
-  .info-card:hover { border-color: rgba(138,43,226,0.3); }
-  .info-card .icon-tile { width: 38px; height: 38px; border-radius: 9px; margin-bottom: 14px; }
-  .info-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 6px; letter-spacing: -0.2px; }
-  .info-card p { font-size: 14px; color: var(--ink2); line-height: 1.6; margin-bottom: 10px; }
-  .info-card a { font-size: 14px; font-weight: 600; color: var(--accent2); text-decoration: none; transition: color 0.2s; }
-  .info-card a:hover { color: var(--ink); }
-
-  /* form */
-  .form-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px; }
-  .form-card h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 28px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-  .form-group label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); }
+  .contact-grid { display: grid; grid-template-columns: 4fr 8fr; column-gap: 64px; align-items: start; }
+  .info-card { padding: 24px 0; border-top: 1px solid var(--border); }
+  .info-card:first-child { border-top: 0; padding-top: 0; }
+  .info-card h3 { margin-bottom: 4px; }
+  .info-card p { margin-bottom: 8px; }
+  .info-card br + br { display: none; }
+  .form-card { background: var(--bg2); padding: 40px; }
+  .form-card h2 { margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
   .form-group select.field {
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236C6B66' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 14px center; cursor: pointer;
+    appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2343464d' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
   }
-  .form-group select.field option { background: var(--card); color: var(--ink); }
-  .btn-submit { width: 100%; margin-top: 8px; }
   .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-  .form-note { font-size: 12px; color: var(--ink3); text-align: center; margin-top: 12px; }
-
-  .form-success { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; gap: 16px; }
-  .form-success .icon-tile { width: 56px; height: 56px; background: var(--green-dim); color: var(--green); margin-bottom: 0; }
-  .form-success h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; }
-  .form-success p { font-size: 15px; color: var(--ink2); max-width: 320px; line-height: 1.6; }
-
+  .form-note { font-size: 16px; color: var(--ink3); margin-top: 12px; }
+  .form-success { display: none; flex-direction: column; gap: 8px; }
+  .form-success h3 { font-size: 24px; }
   @media (max-width: 768px) {
-    main { padding: calc(var(--nav-h) + 32px) 20px 80px; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .form-row { grid-template-columns: 1fr; }
-    .form-card { padding: 24px 20px; }
+    .contact-grid { grid-template-columns: 1fr; row-gap: 40px; }
+    .form-card { order: -1; padding: 24px 20px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
   }
 </style>
 </head>
@@ -118,9 +94,8 @@
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
-<main id="main">
+<main id="main" class="page-main">
   <div class="page-hero">
-    <span class="kicker">Contact</span>
     <h1>We're here. Say something.</h1>
     <p>Questions about your prescription, billing, or just want to share feedback, it all comes straight to me.</p>
   </div>
@@ -131,25 +106,22 @@
     <div class="info-stack">
 
       <div class="info-card">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#mail"/></svg></div>
         <h3>Email Support</h3>
         <p>The fastest way to reach us. Billing, prescriptions, bug reports: we reply within 48 hours.</p>
         <a href="mailto:support@deviceopticalaid.com">support@deviceopticalaid.com</a>
       </div>
 
       <div class="info-card">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#help-circle"/></svg></div>
         <h3>Check the FAQ first</h3>
         <p>Prescription ranges, lag, platform support, most common questions are already answered there.</p>
-        <a href="/faq">Browse the FAQ →</a>
+        <a href="/faq">Browse the FAQ</a>
       </div>
 
       <div class="info-card">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#scale"/></svg></div>
         <h3>Legal &amp; Privacy</h3>
         <p>Questions about your data, account deletion, or our policies.</p>
-        <a href="/privacy-policy">Privacy Policy →</a><br><br>
-        <a href="/Terms-of-Service">Terms of Service →</a>
+        <a href="/privacy-policy">Privacy Policy</a><br><br>
+        <a href="/Terms-of-Service">Terms of Service</a>
       </div>
 
     </div>
@@ -189,13 +161,12 @@
           <textarea class="field" id="fmessage" placeholder="Describe your question or issue in as much detail as you can..." required></textarea>
         </div>
 
-        <button class="btn btn-primary btn-submit" id="submitBtn" onclick="handleSubmit()">Send message →</button>
+        <button class="btn btn-primary btn-submit" id="submitBtn" onclick="handleSubmit()">Send message</button>
         <p class="form-note" id="formNote">We'll get back to you within 48 hours.</p>
       </div>
 
       <!-- Success state -->
       <div class="form-success" id="formSuccess">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#check-circle"/></svg></div>
         <h3>Message sent!</h3>
         <p>We'll get back to you at your email address within 48 hours.</p>
       </div>

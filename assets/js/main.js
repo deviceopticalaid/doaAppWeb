@@ -1,4 +1,4 @@
-// DOA — shared behaviours: mobile nav + scroll reveal
+// DOA — shared behaviours: analytics, mobile nav, color plates
 (function () {
   // ── Vercel Web Analytics: page views (all pages) + download-click event ──
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -82,26 +82,8 @@
     window.addEventListener('resize', () => setMore(false));
   }
 
-  // Auto-stagger children inside grids so they cascade in rather than pop all at once
-  document.querySelectorAll('.features-grid, .pricing-grid, .steps-flow, .visiontypes-grid').forEach(grid => {
-    Array.from(grid.querySelectorAll('.reveal')).forEach((el, i) => {
-      if (!el.style.transitionDelay) el.style.transitionDelay = (i * 0.09) + 's';
-    });
-  });
-
-  // Ishihara plate: scroll-grow reveal
   const plateEls = document.querySelectorAll('.filter-plate-lg');
   if (plateEls.length) {
-    const plateObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('grown'), 150);
-          plateObs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.2 });
-    plateEls.forEach(el => plateObs.observe(el));
-
     // Ishihara plate: idle drift + cursor repel on SVG circles
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const plates = Array.from(plateEls).map(svg => {
@@ -182,13 +164,5 @@
         });
       })();
     }
-  }
-
-  const revealEls = document.querySelectorAll('.reveal');
-  if (revealEls.length) {
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => obs.observe(el));
   }
 })();

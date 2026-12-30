@@ -25,93 +25,30 @@
 <link rel="icon" type="image/png" href="assets/img/doaTransparent.png">
 <link rel="apple-touch-icon" href="assets/img/android-chrome-512x512.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://deviceopticalaid.com/download" />
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <style>
-  .page { min-height: 100vh; padding: calc(var(--nav-h) + 48px) 40px 80px; }
-  .page-inner { max-width: 1000px; margin: 0 auto; }
-
-  .page-header { text-align: center; margin-bottom: 48px; animation: fadeUp 0.6s ease both 0.1s; }
-  .page-header .kicker { margin-bottom: 20px; }
-  .page-header h1 { font-size: clamp(36px, 6vw, 64px); margin-bottom: 16px; }
-  .page-sub { font-size: 18px; color: var(--ink2); max-width: 480px; margin: 0 auto 8px; line-height: 1.7; }
-  .page-non-medical { font-size: 12px; color: var(--ink3); display: block; text-align: center; margin-top: 6px; }
-
-  .notice-banner {
-    background: var(--accent-dim); border: 1px solid rgba(138,43,226,0.2);
-    border-radius: var(--radius-sm); padding: 20px 24px;
-    display: flex; gap: 14px; align-items: flex-start; margin-bottom: 28px;
-    animation: fadeUp 0.6s ease both 0.15s;
-  }
-  .notice-banner svg { color: var(--accent2); margin-top: 2px; }
-  .notice-text { font-size: 14px; color: var(--ink2); line-height: 1.6; }
-  .notice-text strong { color: var(--ink); font-weight: 600; }
-
-  .download-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 20px; align-items: start; animation: fadeUp 0.6s ease both 0.2s; }
-  .bento-bottom { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .dl-card {
-    background: var(--card); border: 1px solid rgba(138,43,226,0.4);
-    border-radius: var(--radius); padding: 36px;
-    display: flex; flex-direction: column; position: relative;
-  }
-  .dl-card-badge {
-    position: absolute; top: 18px; right: 18px;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 4px 12px; border-radius: 100px;
-    background: var(--green-dim); color: var(--green);
-  }
-  .dl-card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
-  .dl-card-header .icon-tile { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 0; }
-  .dl-card-header .icon-tile svg { width: 30px; height: 30px; }
-  .dl-card-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.5px; color: var(--ink); margin-bottom: 4px; }
-  .dl-card-sub { font-size: 13px; color: var(--ink3); }
-  .dl-meta { display: flex; gap: 24px; margin-bottom: 22px; flex-wrap: wrap; }
-  .dl-meta-item { display: flex; flex-direction: column; }
-  .dl-meta-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); margin-bottom: 2px; }
-  .dl-meta-value { font-size: 14px; font-weight: 600; color: var(--ink); }
-  .dl-features { list-style: none; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .dl-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--ink2); }
-  .dl-features li svg { color: var(--accent2); margin-top: 2px; }
-  .dl-btn-note { font-size: 12px; color: var(--ink3); text-align: center; margin-top: 10px; }
-
-  /* side cards */
-  .info-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 24px; transition: border-color 0.3s; }
-  .info-card:hover { border-color: rgba(138,43,226,0.25); }
-  .info-card h4 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
-  .info-card h4 svg { color: var(--accent2); }
-  .info-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .info-card ul li { font-size: 13px; color: var(--ink2); display: flex; gap: 8px; align-items: flex-start; }
-  .info-card ul li::before { content: '—'; color: var(--ink3); flex-shrink: 0; }
-
-  .beta-expectations { background: var(--yellow-dim); border: 1px solid rgba(251,191,36,0.2); border-radius: var(--radius-sm); padding: 20px 24px; }
-  .beta-expectations h4 { font-size: 14px; font-weight: 700; color: var(--yellow); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-  .beta-expectations ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .beta-expectations li { font-size: 13px; color: var(--ink2); display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
-  .beta-expectations li::before { content: '·'; font-weight: 700; flex-shrink: 0; }
-  .beta-expectations a { color: var(--accent2); text-decoration: none; font-weight: 600; }
-
-  /* free premium banner */
-  .free-premium-banner {
-    background: var(--accent-dim); border: 1px solid rgba(138,43,226,0.3);
-    border-radius: var(--radius); padding: 32px 36px; margin-top: 20px;
-    display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
-    animation: fadeUp 0.6s ease both 0.3s;
-  }
-  .fpm-left { display: flex; align-items: center; gap: 18px; }
-  .fpm-left .icon-tile { margin-bottom: 0; background: rgba(138,43,226,0.22); }
-  .fpm-text h3 { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 4px; }
-  .fpm-text p { font-size: 14px; color: var(--ink2); line-height: 1.6; max-width: 440px; }
-  .fpm-text p strong { color: var(--green); }
-
-  @media (max-width: 768px) {
-    .page { padding: calc(var(--nav-h) + 24px) 20px 60px; }
-    .download-grid { grid-template-columns: 1fr; }
-    .bento-bottom { grid-template-columns: 1fr; }
-    .free-premium-banner { flex-direction: column; text-align: center; }
-    .fpm-left { flex-direction: column; text-align: center; }
-  }
+  .get { display: grid; grid-template-columns: 7fr 5fr; column-gap: 64px; align-items: start; margin-bottom: 88px; }
+  .get h1 { margin-bottom: 24px; }
+  .get-sub { font-size: 21px; line-height: 1.5; max-width: 28em; margin-bottom: 32px; }
+  .fine { font-size: 16px; color: var(--ink3); margin-top: 16px; max-width: 34em; }
+  .notice { background: var(--yellow-dim); color: var(--ink); padding: 18px 22px; margin-top: 36px; max-width: 34em; font-size: 17px; }
+  .spec { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .spec th, .spec td { text-align: left; font-weight: 400; padding: 13px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .spec tr:first-child > * { border-top: 1px solid var(--ink); }
+  .spec th { color: var(--ink3); width: 38%; }
+  .spec td { color: var(--ink); }
+  .row { display: grid; grid-template-columns: 4fr 8fr; column-gap: 64px; padding: 56px 0; border-top: 1px solid var(--border); }
+  .row h2 { font-size: 30px; }
+  .row ul { list-style: none; max-width: 40em; }
+  .row li { padding: 12px 0; border-top: 1px solid var(--border); }
+  .row li:first-child { border-top: 0; padding-top: 4px; }
+  .row p { max-width: 38em; }
+  .row:last-child { padding-bottom: 0; }
+  @media (max-width: 900px) { .get { grid-template-columns: 1fr; row-gap: 48px; margin-bottom: 56px; } }
+  @media (max-width: 768px) { .row { grid-template-columns: 1fr; row-gap: 18px; padding: 44px 0; } }
 </style>
 </head>
 <body>
@@ -150,132 +87,65 @@
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
-<div class="page" id="main">
-  <div class="page-inner">
+<main id="main" class="page-main">
 
-    <!-- HEADER -->
-    <div class="page-header">
-      <span class="kicker"><b>Beta</b> · Windows</span>
-      <h1>Get DOA for Windows.</h1>
-      <p class="page-sub">Adjust your screen display to suit your glasses prescription. Free to start, no card needed.</p>
-      <span class="page-non-medical">Display accessibility tool · Not a medical device · Does not replace eye care</span>
+  <div class="get">
+    <div>
+      <h1>Get DOA for Windows</h1>
+      <p class="get-sub">Adjust your display to suit your glasses prescription. Free to start, no card needed.</p>
+      <a class="btn btn-primary btn-big" href="https://github.com/Cjayy77/DOA-Releases/releases/latest/download/Device-Optical-Aid-Setup.exe" download>Download for Windows</a>
+      <p class="fine">.exe installer for 64-bit Windows 10 and 11. DOA is a display accessibility tool, not a medical device. It does not replace eye care.</p>
+      <p class="notice">Development of DOA is paused until further notice. The current version stays available to download and use.</p>
     </div>
-
-    <!-- DEV UPDATE BANNER -->
-    <div class="notice-banner">
-      <svg class="icon"><use href="assets/icons/icons.svg#megaphone"/></svg>
-      <div class="notice-text">
-        <strong>Important Notice:</strong> Development of DOA is paused until further notice. The current version stays available to download and use.
-      </div>
-    </div>
-
-    <!-- MAIN LAYOUT -->
-    <div class="download-grid">
-
-      <!-- DOWNLOAD CARD -->
-      <div class="dl-card">
-        <span class="dl-card-badge">Beta live</span>
-        <div class="dl-card-header">
-          <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#windows"/></svg></div>
-          <div>
-            <div class="dl-card-title">DOA for Windows</div>
-            <div class="dl-card-sub">Windows 10 &amp; 11 · 64-bit</div>
-          </div>
-        </div>
-        <div class="dl-meta">
-          <div class="dl-meta-item">
-            <span class="dl-meta-label">Version</span>
-            <span class="dl-meta-value">v1.0.86</span>
-          </div>
-          <div class="dl-meta-item">
-            <span class="dl-meta-label">Platform</span>
-            <span class="dl-meta-value">Windows 10+</span>
-          </div>
-          <div class="dl-meta-item">
-            <span class="dl-meta-label">Price</span>
-            <span class="dl-meta-value">Free</span>
-          </div>
-        </div>
-        <ul class="dl-features">
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Screen display adjusted to your glasses prescription</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Real-time performance</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>System tray toggle + keyboard shortcut</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Colour blindness filters (Protanopia, Deuteranopia, Tritanopia)</li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>Prism correction for eye misalignment</li>
-          <li style="color:var(--ink3);"><svg class="icon icon-sm" style="color:var(--ink3)"><use href="assets/icons/icons.svg#check"/></svg>Multi-monitor support <span style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);border:1px solid var(--border2);padding:2px 7px;border-radius:100px;margin-left:4px;">Soon</span></li>
-          <li><svg class="icon icon-sm"><use href="assets/icons/icons.svg#check"/></svg>7 days Premium free when you submit feedback</li>
-        </ul>
-        <a class="btn btn-primary btn-big" href="https://github.com/Cjayy77/DOA-Releases/releases/latest/download/Device-Optical-Aid-Setup.exe" download>
-          <svg class="icon icon-sm"><use href="assets/icons/icons.svg#download"/></svg>
-          Download for Windows
-        </a>
-        <p class="dl-btn-note">.exe installer · Windows 10 &amp; 11 · Free to start</p>
-      </div>
-
-      <!-- WHAT'S NEW (top right) -->
-      <div class="info-card">
-        <h4><svg class="icon icon-sm"><use href="assets/icons/icons.svg#zap"/></svg>What's new <span style="font-size:11px;font-weight:400;color:var(--ink3);margin-left:6px;">v1.0.86</span></h4>
-        <ul>
-          <li>Works offline: keep using DOA and viewing your prescriptions without internet</li>
-          <li>Your usage syncs back automatically once you're online again</li>
-          <li>Fresh new splash screen when DOA starts up</li>
-          <li>Gold premium badge now shows in your profile and sidebar</li>
-          <li>Bug fixes and security improvements</li>
-        </ul>
-      </div>
-
-      <!-- BENTO BOTTOM ROW -->
-      <div class="bento-bottom">
-
-        <div class="info-card">
-          <h4><svg class="icon icon-sm"><use href="assets/icons/icons.svg#package"/></svg>What's included</h4>
-          <ul>
-            <li>DOA desktop app (.exe installer)</li>
-            <li>Free account with 3 hours daily use</li>
-            <li>1 saved prescription profile</li>
-            <li>Colour blindness filters (3 types)</li>
-          </ul>
-        </div>
-
-        <div class="info-card">
-          <h4><svg class="icon icon-sm"><use href="assets/icons/icons.svg#cpu"/></svg>System requirements</h4>
-          <ul>
-            <li>Windows 10 or 11 (64-bit)</li>
-            <li>DirectX 11 compatible GPU</li>
-            <li>4 GB RAM minimum</li>
-            <li>Internet connection for account sign-in</li>
-          </ul>
-        </div>
-
-        <div class="beta-expectations">
-          <h4><svg class="icon icon-sm"><use href="assets/icons/icons.svg#alert-triangle"/></svg>Beta: what to expect</h4>
-          <ul>
-            <li>This is an early version. It works, but you may encounter occasional bugs or glitches.</li>
-            <li>Some features are still being refined. Results vary by screen type and prescription strength.</li>
-            <li>Give it a few days. It can feel slightly odd at first and gets clearer as your eyes settle into it. <a href="/about#science">Why →</a></li>
-            <li>Auto-updates are enabled, improvements land automatically.</li>
-            <li>Found a bug? <a href="/contact">Let us know →</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- FREE PREMIUM BANNER -->
-    <div class="free-premium-banner">
-      <div class="fpm-left">
-        <div class="icon-tile"><svg class="icon"><use href="assets/icons/icons.svg#gift"/></svg></div>
-        <div class="fpm-text">
-          <h3>Get 7 days of Premium, free</h3>
-          <p>Use DOA for 60 seconds, turn it off, and answer the short feedback popup. <strong>7 days of Premium land in your account instantly.</strong></p>
-        </div>
-      </div>
-      <a href="/#free-premium" class="btn btn-ghost">How it works →</a>
-    </div>
-
+    <table class="spec">
+      <tr><th scope="row">Version</th><td>v1.0.86, beta</td></tr>
+      <tr><th scope="row">System</th><td>Windows 10 or 11, 64-bit</td></tr>
+      <tr><th scope="row">Graphics</th><td>DirectX 11 compatible GPU</td></tr>
+      <tr><th scope="row">Memory</th><td>4 GB RAM minimum</td></tr>
+      <tr><th scope="row">Internet</th><td>Needed for account sign-in</td></tr>
+      <tr><th scope="row">Free plan</th><td>3 hours a day, 1 saved prescription</td></tr>
+    </table>
   </div>
-</div>
+
+  <section class="row">
+    <h2>What you get</h2>
+    <ul>
+      <li>A display adjusted in real time to your glasses prescription</li>
+      <li>Color blindness filters for protanopia, deuteranopia and tritanopia</li>
+      <li>Prism correction for eye misalignment</li>
+      <li>A system tray toggle and a keyboard shortcut</li>
+      <li>Multi-monitor support is coming soon</li>
+    </ul>
+  </section>
+
+  <section class="row">
+    <h2>New in v1.0.86</h2>
+    <ul>
+      <li>Works offline: keep using DOA and viewing your prescriptions without internet</li>
+      <li>Your usage syncs back automatically once you're online again</li>
+      <li>New splash screen when DOA starts up</li>
+      <li>Gold premium badge in your profile and sidebar</li>
+      <li>Bug fixes and security improvements</li>
+    </ul>
+  </section>
+
+  <section class="row">
+    <h2>What beta means</h2>
+    <ul>
+      <li>This is an early version. It works, but you may run into occasional bugs or glitches.</li>
+      <li>Some features are still being refined. Results vary by screen type and prescription strength.</li>
+      <li>Give it a few days. It can feel slightly odd at first and gets clearer as you settle into it. <a href="/about#science">Why this happens</a></li>
+      <li>Updates install automatically.</li>
+      <li>Found a bug? <a href="/contact">Let us know</a></li>
+    </ul>
+  </section>
+
+  <section class="row">
+    <h2>Seven days of Premium, free</h2>
+    <p>Use DOA for 60 seconds, turn it off, and answer the short feedback popup. Premium is added to your account straight away. <a href="/#free-premium">How it works</a></p>
+  </section>
+
+</main>
 
 <footer class="site-footer">
   <div class="footer-inner">

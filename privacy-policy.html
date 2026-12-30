@@ -24,88 +24,34 @@
 <link rel="icon" type="image/png" href="assets/img/doaTransparent.png">
 <link rel="apple-touch-icon" href="assets/img/android-chrome-512x512.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <style>
-  /* ── Restored Feb 2025 legal document design ──
-     A flowing document rather than stacked cards: gradient title,
-     purple numbered headings, generous line height. Content unchanged. */
-  .page-hero {
-    max-width: 900px; margin: 0 auto;
-    padding: calc(var(--nav-h) + 60px) 20px 0;
-  }
-  .page-hero h1 {
-    font-size: clamp(2.2rem, 6vw, 3rem);
-    line-height: 1.12; margin-bottom: 1.5rem;
-    color: var(--ink);
-  }
-  .last-updated {
-    color: var(--ink); font-style: italic;
-    font-size: 15px; margin-bottom: 2rem;
-  }
-
-  .legal-body {
-    max-width: 900px; margin: 0 auto;
-    padding: 0 20px 60px;
-    counter-reset: legalsec;
-  }
-  .legal-section {
-    counter-increment: legalsec;
-    background: none; border: 0; border-radius: 0;
-    padding: 0; margin: 0; overflow: visible;
-  }
-  .legal-section::before { content: none; }
+  .page-hero { max-width: calc(var(--wrap) + 2 * var(--gut)); margin: 0 auto; padding: calc(var(--nav-h) + 72px) var(--gut) 40px; }
+  .page-hero h1 { font-size: clamp(38px, 5vw, 60px); }
+  .page-hero .last-updated { font-size: 18px; color: var(--ink3); margin-top: 16px; }
+  .legal-body { max-width: calc(var(--wrap) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut) 88px; counter-reset: legalsec; }
+  .legal-section { counter-increment: legalsec; display: grid; grid-template-columns: 4fr 8fr; column-gap: 64px; padding: 44px 0; border-top: 1px solid var(--border); }
+  .legal-section > * { grid-column: 2; max-width: 42em; margin: 0 0 16px; }
+  .legal-section > :last-child { margin-bottom: 0; }
   .section-number { display: none; }
-
-  .legal-section h2 {
-    font-family: var(--font-display);
-    font-size: 1.8rem; font-weight: 700; line-height: 1.25;
-    letter-spacing: -0.3px; color: var(--accent2);
-    margin: 2.5rem 0 1rem;
-  }
-  .legal-section h2::before { content: counter(legalsec) ". "; }
-  .legal-section h3 {
-    font-size: 1.35rem; font-weight: 600; line-height: 1.3;
-    color: #9b72cf; margin: 1.5rem 0 0.75rem;
-    text-transform: none; letter-spacing: 0;
-  }
-  .legal-section p,
-  .legal-section li {
-    font-size: 16px; line-height: 1.8;
-    color: var(--ink2); margin-bottom: 1rem;
-  }
-  .legal-section ul {
-    list-style: disc; display: block;
-    margin: 1rem 0 1.5rem 2rem; gap: 0;
-  }
-  .legal-section ul li { display: list-item; gap: 0; }
-  .legal-section ul li::before { content: none; }
-  .legal-section ul li::marker { color: var(--accent2); }
-  .legal-section a { color: var(--accent2); text-decoration: none; transition: color 0.2s; }
-  .legal-section a:hover { color: var(--accent-deep); text-decoration: underline; }
-
-  .highlight-box {
-    background: var(--accent-dim);
-    border: 1px solid rgba(138,43,226,0.25);
-    border-radius: 10px; padding: 20px 24px; margin: 1.25rem 0;
-  }
-  .highlight-box p { color: var(--ink); font-size: 15px; margin: 0; line-height: 1.75; }
-  .highlight-box strong { color: var(--accent2); }
-  .contact-card {
-    background: var(--bg2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 20px 24px; margin: 1rem 0;
-    display: flex; flex-direction: column; gap: 6px;
-  }
-  .contact-card span { font-size: 13px; color: var(--ink3); }
-  .contact-card a { color: var(--accent2); font-size: 15px; text-decoration: none; }
-  .contact-card a:hover { color: var(--accent-deep); }
-
+  .legal-section > h2 { grid-column: 1; grid-row: 1 / span 60; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
+  .legal-section h2::before { content: counter(legalsec) ". "; color: var(--ink3); }
+  .legal-section > h3 { margin-top: 16px; }
+  .legal-section ul, .legal-section ol { padding-left: 1.2em; }
+  .legal-section li { margin-bottom: 8px; }
+  .legal-section li::marker { color: var(--ink3); }
+  .legal-section a { color: var(--accent); text-underline-offset: 3px; }
+  .highlight-box, .contact-card { background: var(--bg2); padding: 22px 26px; }
+  .warn-box { background: var(--yellow-dim); padding: 22px 26px; }
+  .highlight-box p, .warn-box p { color: var(--ink); }
+  .contact-card { display: grid; gap: 2px; }
+  .contact-card span { font-size: 16px; color: var(--ink3); }
   @media (max-width: 768px) {
-    .page-hero { padding: calc(var(--nav-h) + 32px) 18px 0; }
-    .legal-body { padding: 0 18px 48px; }
-    .legal-section h2 { font-size: 1.5rem; }
-    .legal-section h3 { font-size: 1.2rem; }
+    .page-hero { padding-top: calc(var(--nav-h) + 40px); }
+    .legal-section { display: block; }
+    .legal-section > h2 { margin-bottom: 16px; }
   }
 </style>
 </head>
@@ -147,8 +93,7 @@
 </nav>
 
 <div class="page-hero" id="main">
-  <span class="kicker">Legal</span>
-  <h1>Privacy <em>Policy</em></h1>
+  <h1>Privacy Policy</h1>
   <p class="last-updated">Last updated: July 29, 2026</p>
 </div>
 
@@ -274,9 +219,9 @@
     <h2>Third-Party Services &amp; Processor Roles</h2>
     <p>DOA uses the following third-party services. Each acts as a data processor on our behalf, processing data only on our instructions and subject to their own data processing agreements:</p>
     <ul>
-      <li><strong style="color:var(--ink)">Firebase (Google LLC)</strong>: authentication and Firestore database. Acts as a data processor. Data may be stored in the United States. Governed by Google's Data Processing Terms. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy policy →</a></li>
-      <li><strong style="color:var(--ink)">Creem</strong>: subscription and payment processing. Acts as Merchant of Record and independent data controller for payment data. DOA does not receive or store card or billing details. <a href="https://creem.io/privacy" target="_blank" rel="noopener">Privacy policy →</a></li>
-      <li><strong style="color:var(--ink)">Vercel</strong>: website hosting and cookieless web analytics. Processes request data including IP address transiently for delivery, security, and aggregate visit statistics. <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Privacy policy →</a></li>
+      <li><strong style="color:var(--ink)">Firebase (Google LLC)</strong>: authentication and Firestore database. Acts as a data processor. Data may be stored in the United States. Governed by Google's Data Processing Terms. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy policy</a></li>
+      <li><strong style="color:var(--ink)">Creem</strong>: subscription and payment processing. Acts as Merchant of Record and independent data controller for payment data. DOA does not receive or store card or billing details. <a href="https://creem.io/privacy" target="_blank" rel="noopener">Privacy policy</a></li>
+      <li><strong style="color:var(--ink)">Vercel</strong>: website hosting and cookieless web analytics. Processes request data including IP address transiently for delivery, security, and aggregate visit statistics. <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></li>
       <li><strong style="color:var(--ink)">Resend</strong>: transactional email delivery. Processes email addresses for the purpose of sending account-related notifications only.</li>
       <li><strong style="color:var(--ink)">Google / Apple OAuth</strong>: optional sign-in providers. Only your email and display name are received when you use these sign-in methods.</li>
     </ul>

@@ -20,198 +20,91 @@
 <meta name="twitter:image" content="https://deviceopticalaid.com/assets/img/og-image.png">
 <meta name="twitter:title" content="Page Not Found | Device Optical Aid">
 <meta name="twitter:description" content="The page you're looking for doesn't exist. Head back to Device Optical Aid.">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
-<link rel="icon" type="image/png" href="assets/img/doaTransparent.png">
-<link rel="apple-touch-icon" href="assets/img/android-chrome-512x512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" href="/assets/img/doaTransparent.png">
+<link rel="apple-touch-icon" href="/assets/img/android-chrome-512x512.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#faf8f3">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/styles.css">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/styles.css">
 <style>
-  html { height: 100%; }
-
-  body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* ── NAV LOGO ── */
-  .nav-logo {
-    position: fixed; top: 24px; left: 32px; z-index: 100;
-    display: flex; align-items: center;
-    animation: fadeDown 0.5s ease both;
-  }
-  .nav-logo img { height: 44px; width: auto; }
-
-  /* ── HERO (center of page) ── */
-  .hero {
-    flex: 1;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center;
-    padding: 120px 24px 80px;
-    position: relative; z-index: 1;
-  }
-
-  /* Big 404 */
-  .four-o-four {
-    font-family: 'League Spartan', sans-serif;
-    font-size: clamp(120px, 20vw, 220px);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -6px;
-    color: rgba(90,46,166,0.14);
-    position: relative;
-    user-select: none;
-    animation: fadeDown 0.7s ease both 0.1s;
-  }
-
-  /* Eye in the 0 */
-  .eye-wrap {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: clamp(60px, 9vw, 100px);
-    height: clamp(60px, 9vw, 100px);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .eye-svg { width: 100%; height: 100%; }
-  .eye-iris {
-    transform-origin: 50% 50%;
-    animation: blink 3.5s ease-in-out infinite;
-  }
-  @keyframes blink {
-    0%, 90%, 100% { transform: scaleY(1); }
-    95%           { transform: scaleY(0.05); }
-  }
-
-  /* Text content */
-  .content {
-    max-width: 480px;
-    animation: fadeUp 0.7s ease both 0.3s;
-    margin-top: 8px;
-  }
-  .tag {
-    display: inline-block; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--accent); background: var(--accent-dim);
-    padding: 4px 12px; border-radius: 100px; margin-bottom: 20px;
-  }
-  h1 {
-    font-family: 'League Spartan', sans-serif;
-    font-size: clamp(28px, 5vw, 44px);
-    font-weight: 800; letter-spacing: -1px; line-height: 1.1;
-    color: var(--ink); margin-bottom: 14px;
-  }
-  h1 em { color: var(--accent); font-style: normal; }
-  .content p {
-    font-size: 16px; color: var(--ink2);
-    line-height: 1.7; margin-bottom: 36px;
-  }
-  .btn-row {
-    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
-  }
-  .btn {
-    font-family: var(--font-body);
-    font-size: 15px; font-weight: 600;
-    padding: 13px 28px; border-radius: 6px;
-    text-decoration: none; transition: background 0.18s, border-color 0.18s, color 0.18s;
-    display: inline-flex; align-items: center; gap: 8px;
-  }
-  .btn-primary { background: var(--accent); color: #fff; border: 1px solid transparent; }
-  .btn-primary:hover { background: var(--accent-deep); }
-  .btn-ghost {
-    background: var(--card); color: var(--ink);
-    border: 1px solid var(--border2);
-  }
-  .btn-ghost:hover { border-color: var(--ink); }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp   { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
-  @keyframes fadeDown { from { opacity:0; transform: translateY(-16px); } to { opacity:1; transform: translateY(0); } }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    .nav-logo { left: 20px; top: 20px; }
-  }
-  @media (max-width: 480px) {
-    .btn-row { flex-direction: column; align-items: center; }
-    .btn { width: 100%; justify-content: center; }
-  }
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1; width: 100%; }
+  h1 { filter: blur(3px); transition: filter 0.4s; }
+  h1:hover { filter: none; }
+  .btn-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 32px; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="blob blob1"></div>
-<div class="blob blob2"></div>
-
-<!-- Logo top left -->
-<a href="/index" class="nav-logo">
-  <img src="assets/img/doaTransparent.png" alt="DOA" width="500" height="500">
-</a>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="four-o-four">
-    4
-    <span class="eye-wrap">
-      <svg class="eye-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="50" cy="50" rx="46" ry="46" fill="none" stroke="rgba(138,43,226,0.3)" stroke-width="2"/>
-        <g class="eye-iris">
-          <ellipse cx="50" cy="50" rx="42" ry="42" fill="rgba(138,43,226,0.08)"/>
-          <circle cx="50" cy="50" r="26" fill="rgba(138,43,226,0.25)"/>
-          <circle cx="50" cy="50" r="14" fill="rgba(138,43,226,0.7)"/>
-          <circle cx="58" cy="42" r="5" fill="rgba(255,255,255,0.25)"/>
-        </g>
-      </svg>
-    </span>
-    4
+<nav class="site-nav">
+  <a href="/" class="nav-logo">
+    <img src="/assets/img/doaTransparent.png" alt="DOA Logo" width="500" height="500">
+    <span class="nav-name">device optical aid™</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/about">About</a></li>
+    <li><a href="/#how-it-works">How it works</a></li>
+    <li><a href="/color-blindness">Color filters</a></li>
+    <li class="nav-lvl4"><a href="/#pricing">Pricing</a></li>
+    <li class="nav-lvl1"><a href="/roadmap">Roadmap</a></li>
+    <li class="nav-lvl2"><a href="/guides">Guides</a></li>
+    <li class="nav-lvl3"><a href="/faq">FAQ</a></li>
+    <li class="nav-more">
+      <button class="nav-more-btn" aria-expanded="false" aria-haspopup="true">More <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-more-menu">
+        <a class="nav-o1" href="/roadmap">Roadmap</a>
+        <a class="nav-o2" href="/guides">Guides</a>
+        <a class="nav-o3" href="/faq">FAQ</a>
+        <a href="/contact">Contact us</a>
+      </div>
+    </li>
+    <li class="nav-only-mobile"><a href="/contact">Contact us</a></li>
+    <li class="nav-legal">
+      <a href="/Terms-of-Service">Terms of Service</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+    </li>
+  </ul>
+  <div class="nav-cta">
+    <a href="/download" class="btn btn-primary">Download</a>
   </div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
 
-  <div class="content">
-    <span class="tag">Lost in the blur</span>
+<main id="main" class="page-main">
+  <div class="page-hero">
     <h1>This page doesn't exist.</h1>
-    <p>Looks like you wandered somewhere we haven't corrected yet. The page you're looking for has either moved or never existed.</p>
+    <p>It has either moved or was never here. Error 404.</p>
     <div class="btn-row">
-      <a href="/index" class="btn btn-primary">← Back to home</a>
-      <a href="/contact" class="btn btn-ghost">Report a broken link</a>
+      <a href="/" class="btn btn-primary btn-big">Go to the homepage</a>
+      <a href="/contact">Report a broken link</a>
     </div>
   </div>
-</div>
+</main>
 
-<!-- FOOTER -->
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="/index" class="nav-logo" style="position:static;animation:none;margin-bottom:10px;">
-          <img src="assets/img/doaTransparent.png" alt="DOA" width="500" height="500" loading="lazy" decoding="async">
-        </a>
-        <p class="footer-desc">Enhancing digital vision for a clearer world.</p>
+        <img src="/assets/img/doaTransparent.png" alt="DOA Logo" width="500" height="500" loading="lazy" decoding="async">
+        <p>A display accessibility tool for people who wear glasses. Not a medical device.</p>
       </div>
       <div class="footer-col">
         <h5>Product</h5>
         <ul>
-          <li><a href="/index#how-it-works">How it works</a></li>
-          <li><a href="/index#pricing">Pricing</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/color-blindness">Color filters</a></li>
           <li><a href="/roadmap">Roadmap</a></li>
-    <li><a href="/guides">Guides</a></li>
           <li><a href="/guides">Guides</a></li>
+          <li><a href="/download">Download</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h5>Support</h5>
         <ul>
           <li><a href="/faq">FAQ</a></li>
-    <li class="nav-only-mobile"><a href="/contact">Contact us</a></li>
-    <li class="nav-legal">
-      <a href="/Terms-of-Service">Terms of Service</a>
-      <a href="/privacy-policy">Privacy Policy</a>
-    </li>
           <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/download">Download</a></li>
-          <li><a href="/about">About</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -224,17 +117,17 @@
       </div>
     </div>
     <div class="footer-divider"></div>
-    <p class="footer-legal-note">DOA is a visual-aid software tool. It is not a medical device and does not replace professional eye care.</p>
+    <p class="footer-legal-note">DOA is a display accessibility tool. It is not a medical device and does not treat, diagnose, or replace professional eye care. Always consult a qualified eye care professional for medical advice.</p>
     <div class="footer-bottom">
       <span>© 2026 DOA - Device Optical Aid. All rights reserved.</span>
 
       <a href="https://cjayy77.github.io/cj-portfolio/" target="_blank" rel="noopener">
-        <img src="assets/img/cj-white.svg" alt="CJ_" width="47" height="24" style="display:block;" loading="lazy" decoding="async">
+        <img src="/assets/img/cj-white.svg" alt="CJ_" width="47" height="24" style="display:block;" loading="lazy" decoding="async">
       </a>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="/assets/js/main.js"></script>
 </body>
 </html>
